@@ -1,0 +1,93 @@
+# Showcase
+
+The [Showcase](https://boxicons.com/showcase/animated) is a collection of ready-made animated icons. Each animation was made for its icon: a bell rings, a cart rolls, a door opens. It's part of [Boxicons Pro](https://boxicons.com/pricing).
+
+## Find one
+
+Search by icon name or by what it does, or filter by category. The **Stroke weight** setting changes the line width of every animation on the page.
+
+## Use one
+
+Hover over an animation and choose **Download**:
+
+| Option | What you get |
+|---|---|
+| SVG | One animated SVG file. It uses CSS, so it works on any page without JavaScript |
+| Lottie | A Lottie file for Lottie players and design tools. A few animations can't be made into Lottie; use the SVG for those |
+| Config | An [Animate](/animate) config, to load or change later |
+| Open in Animate | Opens the animation in [Animate](/animate), where you can change anything, then export React, Vue, JS, GIF or MP4 |
+
+## Map an animation onto another icon
+
+Every animation is made for one icon in one style. **Map** puts the same motion on a different drawing:
+
+- the same icon in another pack, style, corner or weight;
+- a different Boxicons icon;
+- your own SVG (**Upload SVG**).
+
+Hover over an animation and choose **Map**. Map needs a window at least 1000px wide.
+
+### 1. Pick the icon
+
+On the right, under **Icon**, type a name or pick a suggestion, then choose its **Pack**, **Style**, **Corner** and **Weight**. You can upload your own SVG instead. The preview at the top plays the animation on your icon as you go.
+
+### 2. Check the pairs
+
+An animation moves layers: the clapper of a bell, a door, a wheel. Map pairs each moving layer with the layer of your icon that should move the same way. Each row reads left to right:
+
+**Animated layer → Drives, on your icon**
+
+Map makes its best guess first. When a pair is wrong:
+
+- Pick another layer from the row's dropdown. If another row already drives that layer, the two rows swap.
+- Drag a row onto another row to swap what they drive.
+- Choose **Leave out** to drop that animated layer. Its motion isn't used.
+
+The small thumbnails show which shapes each layer covers, at full strength, with the rest of the icon faded.
+
+### 3. Group layers when the shapes don't match
+
+Icons are drawn differently, so one shape in the animation can be two or three shapes in your icon, or the other way round.
+
+- **Several shapes of your icon moving as one.** Tick them (in the rows, or under **Other layers of your icon**) and click **Group** in the **Drives, on your icon** column. The group then moves as one layer.
+- **Several animated layers driving one thing.** Tick them in the **Animated layer** column and click **Group**. The group follows the first layer you ticked ("Moves as …").
+
+Click the ungroup button on a group to split it again.
+
+Layers of your icon that nothing drives are listed under **Other layers of your icon**. They stay still.
+
+### Notes Map may show
+
+- **Layers that stay still.** Parts of the animation that don't move have nothing to pair.
+- **Whole-icon animations.** Some animations move the whole icon at once (a bounce, a spin). Every layer of your icon moves together, so there are no pairs to set.
+- **Animations that change the drawing.** Some turn the icon into another version of itself partway through: its Stroke Duotone drawing on Stroke, its Filled drawing on Basic. These map onto Boxicons Stroke and Basic icons only, not uploads.
+- **Animations that draw a line.** These need lines, so they map onto the Stroke and Stroke Duotone packs, or an SVG drawn with strokes.
+- **Lines the animation brings.** Some animations add lines of their own: drawn strokes, or an edge that other parts pass behind. These come along as they are. Copies of the icon's own layers (a second door frame, a ghost of a shape) are rebuilt from the matching layer of your icon, and left out when your icon has nothing to match.
+- **Animations that use a mask.** Some animations keep moving parts inside a frame (waves inside a window, luggage on a belt). They map onto the Stroke and Stroke Duotone packs only, so the Pack list shows just those two.
+
+### 4. Set how it plays
+
+| Setting | What it does |
+|---|---|
+| Stroke weight | The line width of your icon, for icons drawn with lines |
+| Return | For animations that move out and then come back. On by default. Turn it off to stop at the moved position: it then plays once |
+| Repeat | Once, Infinite, or Repeat with Delay (set the pause with **Loop delay**) |
+| Reverse | Plays the animation backwards |
+| Duration | The length of one play |
+| SVG Overflow | Lets parts that move past the icon's edge stay visible instead of being cut off |
+
+### 5. Take it with you
+
+- **Copy** copies the animated SVG.
+- **Download** saves it as an SVG file.
+- **Open in Animate** opens it in [Animate](/animate) with its timeline, to change it or to export other formats. Animate needs a window at least 1280px wide.
+
+Your uploads are processed in your browser and aren't stored.
+
+## With an AI agent
+
+Through the [MCP server](/mcp), an agent can search the Showcase with `search_showcase` and put an animation on any icon with `use_showcase_animation`. The agent pairs the moving parts with your icon's layers, as Map does. It also works on icons the agent made with a slash or a badge. `search_showcase` finds animations by the icon's name, its keywords, or what the motion does.
+
+## Licence
+
+Showcase animations, and the animations you map from them, follow the [Pro Licence](/license/pro): use them in your projects, but don't redistribute them.

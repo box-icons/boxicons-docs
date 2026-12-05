@@ -1,0 +1,188 @@
+import { Tabs, Callout } from 'nextra/components'
+
+# MCP server
+
+Use Boxicons from Claude, Cursor, VS Code and other AI agents that support MCP (Model Context Protocol). Your agent can search icons and write the code, and with Pro it can manage your Boxes and render badges, slashes and animations.
+
+```
+https://mcp.boxicons.com/mcp
+```
+
+The server uses Streamable HTTP. The free tools need no key: leave the `Authorization` header out.
+
+## Set up
+
+Pro and Team: use the API key from your [account settings](https://boxicons.com/account/settings) in place of `YOUR_API_KEY`.
+
+<Tabs items={['Claude Code', 'Cursor', 'VS Code', 'Claude Desktop', 'Windsurf', 'Gemini CLI', 'ChatGPT']}>
+<Tabs.Tab>
+
+```bash
+claude mcp add --transport http boxicons https://mcp.boxicons.com/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```json filename="~/.cursor/mcp.json"
+{
+  "mcpServers": {
+    "boxicons": {
+      "url": "https://mcp.boxicons.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```json filename=".vscode/mcp.json"
+{
+  "servers": {
+    "boxicons": {
+      "type": "http",
+      "url": "https://mcp.boxicons.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```json filename="claude_desktop_config.json"
+{
+  "mcpServers": {
+    "boxicons": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.boxicons.com/mcp",
+        "--header",
+        "Authorization: Bearer ${BOXICONS_API_KEY}"
+      ],
+      "env": {
+        "BOXICONS_API_KEY": "YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```json filename="~/.codeium/windsurf/mcp_config.json"
+{
+  "mcpServers": {
+    "boxicons": {
+      "serverUrl": "https://mcp.boxicons.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+```json filename="~/.gemini/settings.json"
+{
+  "mcpServers": {
+    "boxicons": {
+      "httpUrl": "https://mcp.boxicons.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+
+1. In **Settings → Apps & Connectors**, turn on Developer mode (Advanced settings).
+2. Create a connector named Boxicons with the server URL above and no authentication.
+
+ChatGPT can't send an API key header yet, so it gets the free tools only.
+
+</Tabs.Tab>
+</Tabs>
+
+<Callout type="warning">
+  Keep your API key out of files you commit.
+</Callout>
+
+## Free tools
+
+| Tool | What it does |
+|---|---|
+| `search_icons` | Find icons by name, keyword or idea |
+| `suggest_style` | Pick a pack, style and weight from a description of your UI |
+| `list_packs` | The packs, styles and weights, and which are free |
+| `get_icon_code` | Install command, import and component for React, Vue, Svelte, JS or the icon font |
+| `get_usage` | How to set up a Boxicons package in your project |
+
+They return names and code, never artwork: the installed package renders the icon.
+
+### Icons from v3
+
+The tools answer with v4 icons. Old v3 names still work:
+
+- A renamed icon gives its v4 name, with a note: `clock-8` is `clock-eight`.
+- v3 `alt` icons are numbered in v4: `image-alt` is `image-1`, and an `-alt-2` icon is `-2`.
+- An icon that only exists in v3 (`cricket-ball`) gets its v3 code (`npm install @boxicons/react@3`) and the closest v4 icons. v3 stays installable but gets no new icons, so pick a v4 icon for new work and don't mix the two in one project. The render tools draw v4 icons only.
+
+Brand logos come back only when you ask for a logo or brand, or name the brand ("GitHub logo", `github`).
+
+## Pro and Team tools
+
+| Tool | What it does |
+|---|---|
+| `badge_icon` | An icon with a badge in a corner, as SVG (render). Ask for `x-slash` to get a slash and a badge together |
+| `slash_icon` | An icon with a slash through it, as SVG (render) |
+| `animate_icon` | Animated icon code (SVG + CSS, React, JS, Vue or Lottie) from a preset, a timeline or a saved Animate config (render) |
+| `search_showcase` | Ready-made animations from the [Showcase](/showcase), by icon name or what they do |
+| `use_showcase_animation` | A Showcase animation on any icon, including one made with a badge or slash, with its moving parts paired to the icon's layers (render) |
+| `list_icon_layers` | An icon's layers, for writing a timeline |
+| `list_badges` | The badges `badge_icon` can draw |
+| `list_boxes`, `get_box` | Your Boxes and their icons |
+| `create_box`, `rename_box`, `delete_box` | Manage your Boxes |
+| `add_icons_to_box`, `remove_icons_from_box` | Change a Box's icons |
+
+The render tools also take your own SVG. It's processed to make the result and isn't stored.
+
+When Boxicons has no icon for what you asked, `search_icons` says how to make one: an icon with a slash, a badge, or both (`bell-slash-plus`). Icons made this way are rendered on the spot and can't be added to a Box.
+
+## Try asking
+
+- "Find 6 stroke icons for a sports app and give me the React code."
+- "Eye icon with a slash for a hide-password button."
+- "Bell with a red notification dot in the top right."
+- "Notifications off, with a plus badge." (a slash and a badge on one icon)
+- "Use the Showcase bell animation on my alarm icon."
+- "Make the bell swing from the top, 1.2 seconds, React."
+- "Create a Box called Dashboard with home, chart and settings."
+
+## Limits
+
+| | |
+|---|---|
+| Free tools | 120 requests a minute per IP |
+| Pro calls | 1,000 a day per key |
+| Renders | 50 a day and 10 a minute per key. Failed renders don't count |
+| Team plans | Each member has their own key and limits |
+
+Daily limits reset at 00:00 UTC. Your usage is in account settings. Results follow the licence of the icon they came from.
