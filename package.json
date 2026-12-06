@@ -8,13 +8,13 @@
   "type": "module",
   "main": "index.js",
   "pnpm": {
-  "overrides": {
-    "mathjax-full": "^3.2.2"
-  }
-},
-
+    "overrides": {
+      "mathjax-full": "^3.2.2"
+    }
+  },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-agent-files.mjs",
     "build": "next build",
     "start": "next start",
     "postbuild": "pagefind --site .next/server/app --output-path out/_pagefind && pagefind --site .next/server/app --output-path public/_pagefind",

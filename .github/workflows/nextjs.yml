@@ -73,6 +73,9 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      # llms.txt, llms-full.txt, the .md twins and sitemap.xml (`next build` alone skips prebuild).
+      - name: Build the agent files
+        run: node scripts/build-agent-files.mjs
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       # `next build` alone ships the committed (older) index from public/_pagefind.

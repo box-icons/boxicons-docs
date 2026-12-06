@@ -29,6 +29,29 @@ const navbar = (
 )
 const footer = <Footer> <div className='flex w-full justify-between'><span>{new Date().getFullYear()} © Boxicons. All Rights Reserved</span> <span>Current version: v{packageJson.icon_version}</span></div></Footer>
 
+/** Who publishes the docs and what they document. Each page adds its own TechArticle. */
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://docs.boxicons.com/#website',
+      name: 'Boxicons Docs',
+      url: 'https://docs.boxicons.com',
+      description: 'How to use Boxicons: React, Vue, Svelte and JavaScript packages, the icon font, the Figma and Framer plugins, the CLI and the MCP server.',
+      publisher: { '@id': 'https://boxicons.com/#organization' },
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://boxicons.com/#organization',
+      name: 'Boxicons',
+      url: 'https://boxicons.com',
+      logo: 'https://boxicons.com/favicon.png',
+      sameAs: ['https://github.com/atisawd/boxicons', 'https://x.com/boxicons'],
+    },
+  ],
+}
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr" className={allo.variable} suppressHydrationWarning>
@@ -40,6 +63,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <link rel="stylesheet" href="/fonts/boxicons-docs.min.css" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet" />
+        {/* For AI assistants: the page index and every page as Markdown (scripts/build-agent-files.mjs). */}
+        <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
       </Head>
       <body>
         <Layout
