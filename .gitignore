@@ -1,1 +1,9 @@
 node_modules
+
+# Build output: GitHub Actions builds the site and its search index on every push.
+.next/
+out/
+public/_pagefind/
+
+# macOS
+.DS_Store
