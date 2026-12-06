@@ -55,6 +55,23 @@ The CLI checks the key with the registry before it changes anything, then asks w
 
 If `BOXICONS_API_KEY` is already set, the CLI uses it without asking.
 
+## v3 projects
+
+The CLI installs v3 as well as v4. Pick v3 to match a project that's already on it:
+
+- **Already on v3** (`@boxicons/*@3`): the CLI suggests v3 so the app doesn't end up with two majors that look different.
+- **On the old `boxicons` package** (v2, `<i class="bx bx-home">`): v3 keeps the same `bx-` names, so it's the smooth upgrade. v4 adds new styles but renames some icons.
+- **Anything new:** v4.
+
+v3 is frozen: no new icons, but its packages stay installable and supported, and installs are pinned to `@3`, so an update never moves you to v4. v3 Pro packages use v3's styles and weights: `@boxicons-pro/react-duotone-rounded-bold@3` (a v4 style like `rounded2` or weight `700` is mapped to `rounded` and `bold`).
+
+```bash
+npx @boxicons/cli -v 3 --plan free --framework react
+npx @boxicons/cli -v 3 --plan pro --type individual --framework vue --pack filled --style sharp --weight thin
+```
+
+Docs for v3: https://docs.boxicons.com/v3. Moving to v4 later: https://docs.boxicons.com/upgrade.
+
 ## AI agents
 
 At the end, the CLI offers to add the [Boxicons skill](/core#1-skillmd) for Claude Code, Cursor, Copilot and other agents.
