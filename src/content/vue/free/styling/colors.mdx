@@ -1,26 +1,14 @@
 # Colors
 
-Use the `fill` prop to change the icon color (defaults to `currentColor`):
+Icons follow the text colour. Change it with `fill`:
 
 ```vue
-<script setup>
-import { Alarm } from '@boxicons/vue';
-</script>
-
-<template>
-  <Alarm fill="#ff0000" />
-  <Alarm fill="rgb(0, 128, 255)" />
-  <Alarm fill="currentColor" /> <!-- Inherits text color -->
-</template>
+<Alarm fill="#ff0000" />
+<Alarm fill="currentColor" />
 ```
 
-### Opacity
-
-Control transparency with the `opacity` prop:
+## Opacity
 
 ```vue
-<template>
-  <Alarm :opacity="0.5" />
-  <Alarm opacity="0.75" />
-</template>
+<Alarm :opacity="0.5" />
 ```

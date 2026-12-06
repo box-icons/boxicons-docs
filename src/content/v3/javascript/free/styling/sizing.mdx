@@ -1,0 +1,65 @@
+# Sizing (v3)
+## Using createSvgString/createElement
+
+### Size Presets
+
+Use the `size` option for convenient preset sizes:
+
+```javascript
+import { createSvgString, Alarm } from '@boxicons/js';
+
+const xs = createSvgString(Alarm, { size: 'xs' });   // 16px
+const sm = createSvgString(Alarm, { size: 'sm' });   // 20px
+const base = createSvgString(Alarm, { size: 'base' }); // 24px (default)
+const md = createSvgString(Alarm, { size: 'md' });   // 36px
+const lg = createSvgString(Alarm, { size: 'lg' });   // 48px
+const xl = createSvgString(Alarm, { size: 'xl' });   // 64px
+const xxl = createSvgString(Alarm, { size: '2xl' });  // 96px
+const xxxl = createSvgString(Alarm, { size: '3xl' });  // 128px
+const xxxxl = createSvgString(Alarm, { size: '4xl' });  // 256px
+const xxxxxl = createSvgString(Alarm, { size: '5xl' });  // 512px
+```
+
+### Custom Sizing
+
+For custom sizes, use `width` and `height` options (overrides `size`):
+
+```javascript
+const custom1 = createSvgString(Alarm, { width: 32, height: 32 });
+const custom2 = createSvgString(Alarm, { width: '48', height: '48' });
+const custom3 = createSvgString(Alarm, { width: '2rem', height: '2rem' });
+```
+
+## Using Auto-Replace (getIcons)
+
+When using the auto-replace feature with `getIcons()`, add data attributes to your HTML elements:
+
+```html
+<!-- Size presets -->
+<i data-bx="alarm" data-bx-size="xs"></i>    <!-- 16px -->
+<i data-bx="alarm" data-bx-size="sm"></i>    <!-- 20px -->
+<i data-bx="alarm" data-bx-size="base"></i>  <!-- 24px default -->
+<i data-bx="alarm" data-bx-size="lg"></i>    <!-- 48px -->
+<i data-bx="alarm" data-bx-size="xl"></i>    <!-- 64px -->
+
+<!-- Custom dimensions -->
+<i data-bx="alarm" data-bx-width="32" data-bx-height="32"></i>
+<i data-bx="home" data-bx-width="64" data-bx-height="64"></i>
+```
+
+```javascript
+import { getIcons, Alarm, Home } from '@boxicons/js';
+
+// Replace all elements with data-bx attribute
+getIcons({
+  icons: { Alarm, Home }
+});
+```
+
+### Available Data Attributes for Sizing
+
+| Attribute | Description | Example |
+|-----------|-------------|---------|
+| `data-bx-size` | Size preset (xs, sm, base, md, lg, xl, 2xl, 3xl, 4xl, 5xl) | `data-bx-size="lg"` |
+| `data-bx-width` | Custom width in pixels | `data-bx-width="32"` |
+| `data-bx-height` | Custom height in pixels | `data-bx-height="32"` |

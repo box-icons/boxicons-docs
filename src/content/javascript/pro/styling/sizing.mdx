@@ -1,30 +1,27 @@
 # Sizing
 
-### Size Presets
-
-Use the `size` option for convenient preset sizes:
-
-```javascript
-import { createSvgString, Alarm } from '@boxicons-pro/js';
-
-createSvgString(Alarm, { size: 'xs' });   // 16px
-createSvgString(Alarm, { size: 'sm' });   // 20px
-createSvgString(Alarm, { size: 'base' }); // 24px (default)
-createSvgString(Alarm, { size: 'md' });   // 36px
-createSvgString(Alarm, { size: 'lg' });   // 48px
-createSvgString(Alarm, { size: 'xl' });   // 64px
-createSvgString(Alarm, { size: '2xl' });  // 96px
-createSvgString(Alarm, { size: '3xl' });  // 128px
-createSvgString(Alarm, { size: '4xl' });  // 256px
-createSvgString(Alarm, { size: '5xl' });  // 512px
+```js
+renderIcon(Alarm, { size: 'lg' });
+renderIcon(Alarm, { size: 40 });
+renderIcon(Alarm, { width: '2rem', height: '2rem' }); // overrides size
 ```
 
-### Custom Sizing
+| Size | Pixels |
+|------|--------|
+| `xs` | 16 |
+| `sm` | 20 |
+| `base` (default) | 24 |
+| `md` | 36 |
+| `lg` | 48 |
+| `xl` | 64 |
+| `2xl` | 96 |
+| `3xl` | 128 |
+| `4xl` | 256 |
+| `5xl` | 512 |
 
-For custom sizes, use `width` and `height` options (overrides `size`):
+With `getIcons`:
 
-```javascript
-createSvgString(Alarm, { width: 32, height: 32 });
-createSvgString(Alarm, { width: '48', height: '48' });
-createSvgString(Alarm, { width: '2rem', height: '2rem' });
+```html
+<i data-bx="alarm" data-bx-size="lg"></i>
+<i data-bx="alarm" data-bx-size="40"></i>
 ```

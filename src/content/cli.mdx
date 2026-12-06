@@ -1,331 +1,87 @@
-import { Bleed } from 'nextra/components';
-
 # Boxicons CLI
 
-The Boxicons CLI is an interactive command-line tool that makes it easy to install Boxicons packages. It guides you through selecting the right package for your project, handles Pro registry configuration automatically, and even offers to add AI assistance documentation.
-
-## Installation
-
-Install the CLI globally using npm:
-
-```bash
-npm install -g @boxicons/cli
-```
-
-Or use it directly with npx:
+The CLI asks which version you want (v4 or v3), your plan and your framework, then installs the right package with your project's package manager (npm, pnpm, yarn or bun).
 
 ```bash
 npx @boxicons/cli
 ```
 
----
+## What it asks
 
-## Quick Start
+### 1. Version
 
-Once installed, simply run:
+v4 or v3. Packages are pinned to the major you pick (`@boxicons/react@4`, `@boxicons/react@3`), so an update never moves you to another one.
+
+### 2. Plan
+
+- **Free:** Basic, Filled and Brands. Installs `@boxicons/<framework>`.
+- **Pro:** every pack, style and weight. Needs an API key from your [account settings](https://boxicons.com/account/settings).
+
+### 3. Framework
+
+React, Vue, Svelte or plain JavaScript. Free users can also pick **Core** (the SVG files and fonts).
+
+### 4. Package type (Pro)
+
+| Type | Package | When |
+|---|---|---|
+| Individual (recommended) | `@boxicons-pro/<framework>-<pack>-<style>[-<weight>]` | One look, smallest install |
+| Main | `@boxicons-pro/<framework>` | Every pack, style and weight |
+
+What you can pick depends on the version:
+
+| | v4 | v3 |
+|---|---|---|
+| Packs | basic, filled, stroke, duotone, duotone-solid, duotone-mix, stroke-duotone, brands | basic, filled, duotone, duotone-solid, duotone-mix, brands |
+| Styles | regular, sharp, curved, rounded0 – rounded3 | regular, rounded, sharp |
+| Weights | thin, extralight, light, regular, bold | thin, regular, bold |
+
+## Your API key
+
+If `BOXICONS_API_KEY` is set in your environment, the CLI writes an `.npmrc` that reads it, so the key never lands in a file:
 
 ```bash
-boxicons
-```
-
-You'll see the Boxicons CLI welcome screen:
-
-```
-┌─────────────────────────────────────────┐
-│                                         │
-│           Boxicons CLI                  │
-│                                         │
-│         https://boxicons.com            │
-│                                         │
-└─────────────────────────────────────────┘
-```
-
----
-
-## Usage Flow
-
-### Step 1: Choose Your Plan
-
-First, select whether you want FREE or PRO icons:
-
-```
-? Choose your plan: (Use arrow keys)
-❯ FREE - Access basic icons 
-  PRO - Access all icon packs and variations 
-```
-
-### FREE Package Installation
-
-If you select **FREE**, you'll be presented with 5 package options:
-
-```
-? Select package: (Use arrow keys)
-❯ Core
-  JavaScript  
-  React
-  Vue
-  Svelte
-```
-
-**Available FREE packages:**
-
-| Selection | Package Name | Description |
-|-----------|-------------|-------------|
-| Core | `@boxicons/core` | Core library with SVG icons and fonts |
-| JavaScript | `@boxicons/js` | JavaScript library |
-| React | `@boxicons/react` | React components |
-| Vue | `@boxicons/vue` | Vue components |
-| Svelte | `@boxicons/svelte` | Svelte components |
-
-### PRO Package Installation
-
-If you select **PRO**, the CLI will:
-
-#### Step 2: Configure API Key
-
-```
-? Enter your Boxicons Pro API Key: [hidden]
-```
-
-The CLI automatically creates or updates your `.npmrc` file with:
-
-```
 @boxicons-pro:registry=https://npm.boxicons.com/
-//npm.boxicons.com/:_authToken=YOUR_API_KEY
+//npm.boxicons.com/:_authToken=${BOXICONS_API_KEY}
 ```
 
-#### Step 3: Select Installation Type
+Otherwise it asks for the key and writes it into `.npmrc`. Add `.npmrc` to `.gitignore` so it's never committed.
 
-```
-? Installation type: (Use arrow keys)
-❯ Individual Packages (Recommended)
-  Main Package
-```
+## AI agents
 
-#### Main Package Option
+At the end, the CLI offers to add the [Boxicons skill](/core#1-skillmd) for Claude Code, Cursor, Copilot and other agents.
 
-Select from 4 framework options:
+## Without prompts
 
-```
-? Select framework: (Use arrow keys)
-❯ JS
-  React
-  Vue
-  Svelte
+Every question can be answered with a flag:
+
+```bash
+npx @boxicons/cli -v 4 --plan free --framework react
+npx @boxicons/cli -v 4 --plan pro --type individual --framework vue --pack duotone --style sharp --weight bold
+npx @boxicons/cli -v 3 --plan pro --type main --framework react --no-skill
 ```
 
-Installs: `@boxicons-pro/{framework}`
+| Flag | Values |
+|---|---|
+| `-v`, `--icon-version` | `3`, `4` |
+| `--plan` | `free`, `pro` |
+| `--framework` | `react`, `vue`, `svelte`, `js` (free also `core`) |
+| `--type` | `individual`, `main` (Pro) |
+| `--pack`, `--style`, `--weight` | See the table above. In v4, `rounded` means `rounded0` |
+| `--skill`, `--no-skill` | Add the agent skill, or skip the question |
 
-#### Individual Packages Option
+## Switch to v3
 
-This provides granular control over exactly which icons you install:
-
-**Step 4: Select Framework**
-```
-? Select framework: (Use arrow keys)
-❯ JS
-  React
-  Vue
-  Svelte
-```
-
-**Step 5: Select Icon Pack**
-```
-? Select icon pack: (Use arrow keys)
-❯ basic
-  filled
-  brands
-  duotone
-  duotone-mix
-  duotone-solid
+```bash
+npx @boxicons/cli -v 3
 ```
 
-**Step 6 & 7: Select Style and Weight** (skipped for brands)
-
-If you select any pack **except brands**, you'll choose style and weight:
-
-```
-? Select style: (Use arrow keys)
-❯ regular
-  rounded
-  sharp
-
-? Select weight: (Use arrow keys)
-❯ thin
-  normal
-  bold
-```
-
-**Package naming convention:**
-```
-@boxicons-pro/{framework}-{pack}-{style}[-{weight}]
-```
-
-- Weight is **only** included for `thin` or `bold` (omitted for `normal`)
-- Brands pack doesn't include style or weight (e.g., `@boxicons-pro/react-brands`)
-
----
-
-## Examples
-
-### Install FREE React Package
-
-```
-? Choose your plan: FREE
-? Select package: React
-🚀 Installing @boxicons/react...
-✅ Successfully installed @boxicons/react!
-```
-
-### Install PRO Main Package for Vue
-
-```
-? Choose your plan: PRO
-? Enter your Boxicons Pro API Key: ********
-✅ Pro registry configured
-
-? Installation type: Main Package
-? Select framework: Vue
-🚀 Installing @boxicons-pro/vue...
-✅ Successfully installed @boxicons-pro/vue!
-```
-
-### Install PRO Individual Package
-
-```
-? Choose your plan: PRO
-? Enter your Boxicons Pro API Key: ********
-✅ Pro registry configured
-
-? Installation type: Individual Packages (Recommended)
-? Select framework: React
-? Select icon pack: duotone
-? Select style: rounded
-? Select weight: bold
-🚀 Installing @boxicons-pro/react-duotone-rounded-bold...
-✅ Successfully installed @boxicons-pro/react-duotone-rounded-bold!
-```
-
-### Install PRO Brands Package
-
-```
-? Choose your plan: PRO
-? Enter your Boxicons Pro API Key: ********
-✅ Pro registry configured
-
-? Installation type: Individual Packages (Recommended)
-? Select framework: Svelte
-? Select icon pack: brands
-🚀 Installing @boxicons-pro/svelte-brands...
-✅ Successfully installed @boxicons-pro/svelte-brands!
-```
-
----
-
-## AI Assistance (SKILL.md)
-
-After installing a package, the CLI offers to add a SKILL.md file to help AI assistants understand how to work with Boxicons in your project.
-
-```
-? Would you like to add SKILL.md for AI assistance?
-❯ YES
-  NO
-```
-
-If you select **YES**, choose where to store it:
-
-```
-? Where would you like to store SKILL.md?
-❯ .cursor/skills/boxicons/SKILL.md
-  .claude/skills/boxicons/SKILL.md
-  .well-known/skills/default/SKILL.md
-```
-
-The SKILL.md file contains context about Boxicons usage, including:
-- Package structure and naming conventions
-- Icon packs and variations
-- Common usage patterns
-- Framework-specific examples
-
-This helps AI assistants like Cursor, Claude, and GitHub Copilot provide more accurate suggestions when working with Boxicons.
-
----
-
-## Package Reference
-
-### FREE Packages
-
-| Package | Install Command |
-|---------|----------------|
-| Core | `npm install @boxicons/core` |
-| JavaScript | `npm install @boxicons/js` |
-| React | `npm install @boxicons/react` |
-| Vue | `npm install @boxicons/vue` |
-| Svelte | `npm install @boxicons/svelte` |
-
-### PRO Main Packages
-
-| Framework | Install Command |
-|-----------|----------------|
-| JS | `npm install @boxicons-pro/js` |
-| React | `npm install @boxicons-pro/react` |
-| Vue | `npm install @boxicons-pro/vue` |
-| Svelte | `npm install @boxicons-pro/svelte` |
-
-### PRO Individual Packages
-
-Individual packages follow this pattern:
-```
-@boxicons-pro/{framework}-{pack}-{style}[-{weight}]
-```
-
-**Examples:**
-- `@boxicons-pro/react-basic-regular`
-- `@boxicons-pro/vue-filled-rounded-bold`
-- `@boxicons-pro/js-duotone-sharp-thin`
-- `@boxicons-pro/svelte-brands`
-
----
+See [Use Boxicons v3](/v3) for everything that differs.
 
 ## Troubleshooting
 
-### API Key Issues
+**Authentication error on a Pro package:** check the key in your [account settings](https://boxicons.com/account/settings), that `.npmrc` sits next to your `package.json`, and that `BOXICONS_API_KEY` is set if the file reads it.
 
-If you see an authentication error when installing Pro packages:
-1. Verify your API key is correct in your [Boxicons Account](https://boxicons.com/account/settings)
-2. Check that `.npmrc` was created correctly:
-   ```bash
-   cat .npmrc
-   ```
-3. The file should contain:
-   ```
-   @boxicons-pro:registry=https://npm.boxicons.com/
-   //npm.boxicons.com/:_authToken=YOUR_API_KEY
-   ```
+**Package not found:** check the name against the tables above, and that your plan is active.
 
-### Package Not Found
-
-If a package installation fails:
-1. Ensure you're using the correct package name format
-2. For Pro packages, verify your subscription is active
-3. Try updating the CLI: `npm install -g @boxicons/cli@latest`
-
----
-
-## Getting Help
-
-- **Documentation**: https://boxicons.com
-- **Support**: contact@boxicons.com
-- **Issues**: Report on [GitHub](https://github.com/box-icons/boxicons-cli)
-
----
-
-
-## Related Packages
-
-The core package is used by all framework-specific packages:
-
-- `@boxicons/react` - React components
-- `@boxicons/vue` - Vue components
-- `@boxicons/svelte` - Svelte components
-- `@boxicons/js` - JavaScript utilities
+Still stuck? Write to [contact@boxicons.com](mailto:contact@boxicons.com).

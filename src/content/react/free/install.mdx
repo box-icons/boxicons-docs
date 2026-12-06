@@ -1,157 +1,104 @@
 # Installation
 
-React icon library built from Boxicons SVG files with full tree-shaking support.
+Free Boxicons v4 as React components: the Basic, Filled and Brands packs in the regular style. Needs React 16.8 or later.
 
-## Installation
+## Install
 
 ```bash
-npm install @boxicons/react
+npm install @boxicons/react@4
 # or
-yarn add @boxicons/react
+yarn add @boxicons/react@4
 # or
-pnpm add @boxicons/react
+pnpm add @boxicons/react@4
 ```
 
-## Usage
+> Need the previous release? Use the version switch at the top of the page, or see [Use Boxicons v3](/v3).
 
-### Basic Usage
+## Use
 
-```tsx
-import { Alarm, Twitter, Home } from '@boxicons/react';
+```jsx
+import { Alarm, Home } from '@boxicons/react';
 
-function App() {
+export default function App() {
   return (
-    <div>
+    <>
       <Alarm />
-      <Twitter />
-      <Home />
-    </div>
+      <Home size="lg" />
+    </>
   );
 }
 ```
 
-### Icon Packs
+## Packs
 
-Each icon can have multiple variants. Use the `pack` prop to switch between them:
+Switch packs with the `pack` prop:
 
-- **basic** - Outline/regular style icons (default for most icons)
-- **filled** - Solid/filled style icons
-- **brands** - Brand/logo icons (default for brand icons like Twitter, Facebook, etc.)
+| Pack | What it is |
+|------|------------|
+| `basic` | Outline icons (default) |
+| `filled` | Solid icons |
+| `brands` | Brand logos (the default for logos) |
 
-```tsx
-import { Alarm } from '@boxicons/react';
-
-function App() {
-  return (
-    <div>
-      {/* Basic/outline style (default) */}
-      <Alarm />
-      
-      {/* Filled style */}
-      <Alarm pack="filled" />
-    </div>
-  );
-}
+```jsx
+<Alarm />
+<Alarm pack="filled" />
 ```
 
+## Combine props
 
-
-### Combining Props
-
-All props can be combined:
-
-```tsx
-<Alarm 
+```jsx
+<Alarm
   pack="filled"
-  fill="#ffffff"
-  opacity={0.8}
+  fill="#7c3aed"
   size="lg"
   flip="horizontal"
   rotate={45}
   className="my-icon"
-  style={{ margin: '8px' }}
 />
 ```
 
-### Standard SVG Props
+Other attributes (`id`, `aria-label`, events) go straight to the `<svg>`. Inline CSS goes in `cssStyle` (or a `style` object).
 
-All standard SVG props are supported and passed through to the underlying `<svg>` element:
+## Tree shaking
 
-```tsx
-<Alarm 
-  className="icon"
-  id="my-alarm-icon"
-  aria-label="Alarm"
-  role="img"
-  onClick={() => console.log('clicked')}
-/>
-```
+Only the icons you import end up in your bundle. You can also import one file:
 
-### Ref Forwarding
-
-Refs are forwarded to the SVG element:
-
-```tsx
-import { useRef } from 'react';
-import { Alarm } from '@boxicons/react';
-
-function App() {
-  const iconRef = useRef<SVGSVGElement>(null);
-  
-  return <Alarm ref={iconRef} />;
-}
-```
-
-## Tree Shaking
-
-This library is fully tree-shakeable. Only the icons you import will be included in your final bundle.
-
-```tsx
-// ✅ Only Alarm is bundled
-import { Alarm } from '@boxicons/react';
-
-// ✅ Direct import also works
+```js
 import { Alarm } from '@boxicons/react/icons/Alarm';
 ```
 
-### Naming Convention
+## Icon names
 
-Icon names are converted from kebab-case SVG filenames to PascalCase:
+Icon names become PascalCase components:
 
-| SVG File | Component Name |
-|----------|---------------|
-| `bx-alarm.svg` | `<Alarm />` |
-| `bx-alarm-clock.svg` | `<AlarmClock />` |
-| `bx-twitter.svg` | `<Twitter />` |
-| `bx-8-ball.svg` | `<Icon8Ball />` |
+| Icon | Component |
+|------|-----------|
+| `alarm` | `Alarm` |
+| `golf-ball` | `GolfBall` |
+| `500px` | `Icon500px` |
 
-**Note:** Icons starting with numbers are prefixed with "Icon" (e.g., `Icon8Ball`, `Icon500px`).
+Names that start with a number get the `Icon` prefix. Two icons whose names differ only in case can't share a file name, so one of them also gets the prefix.
 
-**Note:** Some icons have the "Icon" suffix to avoid conflicts with reserved words (e.g., `ReactIcon` for the React logo).
+## Accessibility
 
-## TypeScript
+Icons are hidden from screen readers by default. Give one a name with `title` when it stands on its own:
 
-Full TypeScript support with exported types:
-
-```tsx
-import type { BoxIconProps, IconPack, IconSize, FlipDirection } from '@boxicons/react';
+```jsx
+<Alarm title="Set an alarm" />
 ```
 
-### BoxIconProps
+## Props
 
-```tsx
-interface BoxIconProps extends SVGProps<SVGSVGElement> {
-  pack?: 'basic' | 'filled' | 'brands';
-  fill?: string;
-  opacity?: number | string;
-  width?: number | string;
-  height?: number | string;
-  size?: 'xs' | 'sm' | 'base' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl';
-  flip?: 'horizontal' | 'vertical';
-  rotate?: number | string;
-  removePadding?: boolean;
-}
-```
+| Prop | Type | Default | What it does |
+|------|------|---------|--------------|
+| `pack` | `'basic' \| 'filled' \| 'brands'` | `'basic'` | Icon pack |
+| `size` | `'xs'` … `'5xl'` or a number | `'base'` (24) | Preset size, or pixels |
+| `width`, `height` | `number \| string` | - | Custom size, overrides `size` |
+| `fill` | `string` | `'currentColor'` | Icon colour |
+| `opacity` | `number \| string` | - | Whole icon's opacity |
+| `flip` | `'horizontal' \| 'vertical'` | - | Mirror the icon |
+| `rotate` | `number \| string` | - | Degrees |
+| `removePadding` | `boolean` | `false` | Crop the space around the icon |
+| `title` | `string` | - | Accessible name (icons are hidden from screen readers without one) |
 
-
-# @boxicons/react
+TypeScript types are included: `IconProps`, `IconPack`, `IconSize` and more.

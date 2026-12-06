@@ -1,273 +1,100 @@
 # Installation
 
-Svelte icon components built from Boxicons SVG files with full tree-shaking support.
+Free Boxicons v4 as Svelte components: the Basic, Filled and Brands packs in the regular style. Needs Svelte 4 or later.
 
-## Installation
-
-```bash
-npm install @boxicons/svelte
-# or
-yarn add @boxicons/svelte
-# or
-pnpm add @boxicons/svelte
-```
-
-## Peer Dependency
-
-Make sure you have Svelte 4+ installed:
+## Install
 
 ```bash
-npm install svelte@^4.0.0
+npm install @boxicons/svelte@4
+# or
+yarn add @boxicons/svelte@4
+# or
+pnpm add @boxicons/svelte@4
 ```
 
-## Usage
+> Need the previous release? Use the version switch at the top of the page, or see [Use Boxicons v3](/v3).
 
-### Basic Usage
+## Use
 
 ```svelte
 <script>
-  import { Alarm, Twitter, Home } from '@boxicons/svelte';
+  import { Alarm, Home } from '@boxicons/svelte';
 </script>
 
-<div>
-  <Alarm />
-  <Twitter />
-  <Home />
-</div>
+<Alarm />
+<Home size="lg" />
 ```
 
-### Icon Packs
+## Packs
 
-Each icon can have multiple variants. Use the `pack` prop to switch between them:
+Switch packs with the `pack` prop:
 
-- **basic** - Outline/regular style icons (default for most icons)
-- **filled** - Solid/filled style icons
-- **brands** - Brand/logo icons (default for brand icons like Twitter, Facebook, etc.)
+| Pack | What it is |
+|------|------------|
+| `basic` | Outline icons (default) |
+| `filled` | Solid icons |
+| `brands` | Brand logos (the default for logos) |
 
 ```svelte
-<script>
-  import { Alarm } from '@boxicons/svelte';
-</script>
-
-<div>
-  <!-- Basic/outline style (default) -->
-  <Alarm />
-  
-  <!-- Filled style -->
-  <Alarm pack="filled" />
-</div>
+<Alarm />
+<Alarm pack="filled" />
 ```
 
-### Combining Props
-
-All props can be combined:
+## Combine props
 
 ```svelte
-<Alarm 
+<Alarm
   pack="filled"
-  fill="#ffffff"
-  opacity={0.8}
+  fill="#7c3aed"
   size="lg"
   flip="horizontal"
   rotate={45}
   class="my-icon"
-  style="margin: 8px"
 />
 ```
 
-### Standard SVG Props
+Other attributes (`id`, `aria-label`, events) go straight to the `<svg>`. Inline CSS goes in `cssStyle`.
 
-All standard SVG props are supported and passed through to the underlying `<svg>` element:
+## Tree shaking
+
+Only the icons you import end up in your bundle. You can also import one file:
+
+```js
+import Alarm from '@boxicons/svelte/icons/Alarm';
+```
+
+## Icon names
+
+Icon names become PascalCase components:
+
+| Icon | Component |
+|------|-----------|
+| `alarm` | `Alarm` |
+| `golf-ball` | `GolfBall` |
+| `500px` | `Icon500px` |
+
+Names that start with a number get the `Icon` prefix. Two icons whose names differ only in case can't share a file name, so one of them also gets the prefix.
+
+## Accessibility
+
+Icons are hidden from screen readers by default. Give one a name with `title` when it stands on its own:
 
 ```svelte
-<Alarm 
-  class="icon"
-  id="my-alarm-icon"
-  aria-label="Alarm"
-  role="img"
-  on:click={handleClick}
-/>
+<Alarm title="Set an alarm" />
 ```
 
-## Tree Shaking
+## Props
 
-This library is fully tree-shakeable. Only the icons you import will be included in your final bundle.
+| Prop | Type | Default | What it does |
+|------|------|---------|--------------|
+| `pack` | `'basic' \| 'filled' \| 'brands'` | `'basic'` | Icon pack |
+| `size` | `'xs'` … `'5xl'` or a number | `'base'` (24) | Preset size, or pixels |
+| `width`, `height` | `number \| string` | - | Custom size, overrides `size` |
+| `fill` | `string` | `'currentColor'` | Icon colour |
+| `opacity` | `number \| string` | - | Whole icon's opacity |
+| `flip` | `'horizontal' \| 'vertical'` | - | Mirror the icon |
+| `rotate` | `number \| string` | - | Degrees |
+| `removePadding` | `boolean` | `false` | Crop the space around the icon |
+| `title` | `string` | - | Accessible name (icons are hidden from screen readers without one) |
 
-```svelte
-<script>
-  // ✅ Only Alarm is bundled
-  import { Alarm } from '@boxicons/svelte';
-
-  // ✅ Direct import also works
-  import Alarm from '@boxicons/svelte/icons/Alarm.svelte';
-</script>
-```
-
-### Naming Convention
-
-Icon names use PascalCase:
-
-| Icon Name | Usage |
-|-----------|-------|
-| `Alarm` | `<Alarm />` |
-| `AlarmClock` | `<AlarmClock />` |
-| `Twitter` | `<Twitter />` |
-
-## TypeScript
-
-Full TypeScript support with exported types:
-
-```svelte
-<script lang="ts">
-  import { Alarm, type BoxIconProps } from '@boxicons/svelte';
-  
-  const props: BoxIconProps = {
-    size: 'lg',
-    fill: 'red'
-  };
-</script>
-
-<Alarm {...props} />
-```
-
-### BoxIconProps
-
-```typescript
-interface BoxIconProps extends SVGAttributes<SVGSVGElement> {
-  pack?: 'basic' | 'filled' | 'brands';
-  fill?: string;
-  opacity?: number | string;
-  width?: number | string;
-  height?: number | string;
-  size?: 'xs' | 'sm' | 'base' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl';
-  flip?: 'horizontal' | 'vertical';
-  rotate?: number | string;
-  removePadding?: boolean;
-}
-```
-
-## SvelteKit
-
-No additional configuration is needed for SvelteKit. The package works out of the box.
-
-## Testing
-
-The package has been comprehensively tested to ensure component integrity. When testing in your Svelte projects:
-
-### Component Testing with Vitest
-
-```javascript
-import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/svelte';
-import { Alarm } from '@boxicons/svelte';
-
-describe('Boxicons Svelte Integration', () => {
-  it('should render icon component', () => {
-    const { container } = render(Alarm);
-    const svg = container.querySelector('svg');
-    
-    expect(svg).toBeTruthy();
-    expect(svg.getAttribute('xmlns')).toBe('http://www.w3.org/2000/svg');
-    expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
-  });
-
-  it('should apply props correctly', () => {
-    const { container } = render(Alarm, {
-      props: {
-        fill: 'red',
-        size: 'lg'
-      }
-    });
-    
-    const svg = container.querySelector('svg');
-    expect(svg.getAttribute('fill')).toBe('red');
-    expect(svg.getAttribute('width')).toBe('32');
-  });
-
-  it('should support pack variants', () => {
-    const { container } = render(Alarm, {
-      props: { pack: 'filled' }
-    });
-    
-    const svg = container.querySelector('svg');
-    expect(svg).toBeTruthy();
-    // Filled variant should have different path data
-  });
-});
-```
-
-## Best Practices
-
-### Performance
-
-- **Tree-shake effectively**: Only import icons you use
-- **Use dynamic imports**: For conditional icon loading
-- **Avoid reactive pack switching**: Use separate components when possible
-
-### Component Composition
-
-Create reusable icon wrappers:
-
-```svelte
-<script>
-  import { Alarm, Home, Menu } from '@boxicons/svelte';
-  
-  export let name;
-  export let props = {};
-  
-  const icons = { Alarm, Home, Menu };
-  $: Icon = icons[name];
-</script>
-
-<svelte:component this={Icon} {...props} />
-```
-
-### Accessibility
-
-Always provide accessible labels:
-
-```svelte
-<Alarm 
-  aria-label="Alarm clock icon"
-  role="img"
-/>
-```
-
-## Common Issues
-
-### Icons not rendering
-
-If icons don't appear, verify:
-1. Svelte 4+ is installed (`svelte@^4.0.0`)
-2. Icons are properly imported
-3. No conflicting CSS hiding SVGs
-
-### TypeScript errors
-
-Ensure proper TypeScript configuration in `svelte.config.js`:
-
-```javascript
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-
-export default {
-  preprocess: vitePreprocess()
-};
-```
-
-### SvelteKit SSR
-
-The package is fully compatible with SvelteKit's SSR. Icons render correctly on both server and client.
-
-### Vite configuration
-
-If using Vite, ensure the Svelte plugin is configured:
-
-```javascript
-import { svelte } from '@sveltejs/vite-plugin-svelte';
-
-export default {
-  plugins: [svelte()]
-};
-```
-
-# @boxicons/svelte
+TypeScript types are included: `IconProps`, `IconPack`, `IconSize` and more.

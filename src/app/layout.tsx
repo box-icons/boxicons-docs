@@ -1,25 +1,37 @@
-import { Footer, Layout, Navbar, LastUpdated } from 'nextra-theme-docs'
-import { Banner, Head, Image } from 'nextra/components'
+import type { Metadata } from 'next'
+import localFont from 'next/font/local'
+import { Footer, Layout, Navbar } from 'nextra-theme-docs'
+import { Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import 'nextra-theme-docs/style.css'
 import packageJson from '../../package.json'
 import './globals.css'
+import { BoxiconsLogo } from '../components/BoxiconsLogo'
+import { DocSearch } from '../components/DocSearch'
+import { V3Notice, VersionSwitch } from '../components/VersionSwitch'
 
-export const metadata = {}
+/** Headings and bold text, as on boxicons.com (Allo, OFL: fonts/Allo-OFL.txt). */
+const allo = localFont({ src: './fonts/Allo-Bold-Round0-Display.woff2', weight: '700', display: 'swap', variable: '--font-allo' })
 
-const banner = <Banner storageKey="some-key"> </Banner>
+export const metadata: Metadata = {
+  metadataBase: new URL('https://docs.boxicons.com'),
+  title: { default: 'Boxicons Docs', template: '%s | Boxicons Docs' },
+  description: 'How to use Boxicons: React, Vue, Svelte and JavaScript packages, the icon font, the Figma and Framer plugins, and the MCP server.',
+}
+
 const navbar = (
   <Navbar
-    logo={<div className='flex  gap-2 items-center grayscale hover:grayscale-0 duration-300'><Image src={'/logo.svg'} alt="brand" width="32" height="32" /> <div className='uppercase text-[12px] font-semibold tracking-wider '>docs</div></div>}
+    logo={<BoxiconsLogo />}
     projectLink='https://github.com/box-icons/boxicons'
-    
-  />
+  >
+    <VersionSwitch />
+  </Navbar>
 )
 const footer = <Footer> <div className='flex w-full justify-between'><span>{new Date().getFullYear()} © Boxicons. All Rights Reserved</span> <span>Current version: v{packageJson.icon_version}</span></div></Footer>
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
+    <html lang="en" dir="ltr" className={allo.variable} suppressHydrationWarning>
       <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="stylesheet" href={'https://cdn.boxicons.com/animations.min.css'} />
@@ -36,8 +48,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             labels: 'feedback',
           }}
           editLink={'Edit this page'}
-          banner={banner}
           navbar={navbar}
+          search={<DocSearch />}
           sidebar={{
             defaultMenuCollapseLevel:1,
             
@@ -47,6 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           docsRepositoryBase="https://github.com/atisawd/boxicons-docs/tree/main"
           footer={footer}
         >
+          <V3Notice />
           {children}
         </Layout>
       </body>

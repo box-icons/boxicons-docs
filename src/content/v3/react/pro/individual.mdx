@@ -1,0 +1,76 @@
+# Individual Packages (v3)
+For smaller bundle sizes, you can install only the specific icon packs you need. All packages are scoped under `@boxicons-pro`.
+
+
+### Package Naming Convention
+```
+@boxicons-pro/react-{pack}-{style}[-{weight}]
+```
+
+- Weight is omitted for normal (400) weight
+- `thin` suffix for 200 weight
+- `bold` suffix for 700 weight
+
+### Available Packages
+
+#### Basic Icons
+```bash
+npm install @boxicons-pro/react-basic-regular@3
+npm install @boxicons-pro/react-basic-regular-thin@3
+npm install @boxicons-pro/react-basic-regular-bold@3
+npm install @boxicons-pro/react-basic-rounded@3
+npm install @boxicons-pro/react-basic-rounded-thin@3
+npm install @boxicons-pro/react-basic-rounded-bold@3
+npm install @boxicons-pro/react-basic-sharp@3
+npm install @boxicons-pro/react-basic-sharp-thin@3
+npm install @boxicons-pro/react-basic-sharp-bold@3
+```
+
+#### Filled Icons
+```bash
+npm install @boxicons-pro/react-filled-regular@3
+npm install @boxicons-pro/react-filled-regular-thin@3
+npm install @boxicons-pro/react-filled-regular-bold@3
+npm install @boxicons-pro/react-filled-rounded@3
+npm install @boxicons-pro/react-filled-sharp@3
+# ... and more
+```
+
+#### Duotone Icons
+```bash
+npm install @boxicons-pro/react-duotone-regular@3
+npm install @boxicons-pro/react-duotone-regular-thin@3
+npm install @boxicons-pro/react-duotone-regular-bold@3
+npm install @boxicons-pro/react-duotone-rounded@3
+npm install @boxicons-pro/react-duotone-sharp@3
+# ... and more
+```
+---
+
+#### Brands
+```bash
+npm install @boxicons-pro/react-brands@3
+```
+
+---
+
+### Usage with Individual Packages
+
+```jsx
+// Import from specific package
+import { Alarm } from '@boxicons-pro/react-basic-regular';
+import { Heart } from '@boxicons-pro/react-filled-rounded-bold';
+import { Bell } from '@boxicons-pro/react-duotone-solid-sharp-thin';
+import { Github } from '@boxicons-pro/react-brands';
+
+function App() {
+  return (
+    <div>
+      <Alarm size="lg" />
+      <Heart size="lg" fill="red" />
+      <Bell size="lg" primaryFill="#3b82f6" secondaryFill="#93c5fd" />
+      <Github size="lg" />
+    </div>
+  );
+}
+```

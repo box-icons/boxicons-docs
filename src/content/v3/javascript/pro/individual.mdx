@@ -1,0 +1,82 @@
+# Individual Packages (v3)
+For smaller bundle sizes, you can install only the specific icon packs you need. All packages are scoped under `@boxicons-pro`.
+
+### Package Naming Convention
+```
+@boxicons-pro/js-{pack}-{style}[-{weight}]
+```
+
+- Weight is omitted for normal (400) weight
+- `thin` suffix for 200 weight
+- `bold` suffix for 700 weight
+
+### Available Packages
+
+#### Basic Icons
+```bash
+npm install @boxicons-pro/js-basic-regular@3
+npm install @boxicons-pro/js-basic-regular-thin@3
+npm install @boxicons-pro/js-basic-regular-bold@3
+npm install @boxicons-pro/js-basic-rounded@3
+npm install @boxicons-pro/js-basic-rounded-thin@3
+npm install @boxicons-pro/js-basic-rounded-bold@3
+npm install @boxicons-pro/js-basic-sharp@3
+npm install @boxicons-pro/js-basic-sharp-thin@3
+npm install @boxicons-pro/js-basic-sharp-bold@3
+```
+
+#### Filled Icons
+```bash
+npm install @boxicons-pro/js-filled-regular@3
+npm install @boxicons-pro/js-filled-regular-thin@3
+npm install @boxicons-pro/js-filled-regular-bold@3
+npm install @boxicons-pro/js-filled-rounded@3
+npm install @boxicons-pro/js-filled-sharp@3
+# ... and more
+```
+
+#### Duotone Icons
+```bash
+npm install @boxicons-pro/js-duotone-regular@3
+npm install @boxicons-pro/js-duotone-regular-thin@3
+npm install @boxicons-pro/js-duotone-regular-bold@3
+npm install @boxicons-pro/js-duotone-rounded@3
+npm install @boxicons-pro/js-duotone-sharp@3
+# ... and more
+```
+---
+
+#### Brands
+```bash
+npm install @boxicons-pro/js-brands@3
+```
+
+---
+
+### Usage with Individual Packages
+
+```javascript
+// Import from specific packages
+import { Alarm } from '@boxicons-pro/js-basic-regular';
+import { Heart } from '@boxicons-pro/js-filled-rounded-bold';
+import { Bell } from '@boxicons-pro/js-duotone-solid-sharp-thin';
+import { Github } from '@boxicons-pro/js-brands';
+import { createSvgString } from '@boxicons-pro/js';
+
+// Use the icons
+const alarmSvg = createSvgString(Alarm, { size: 'lg' });
+const heartSvg = createSvgString(Heart, { size: 'lg', fill: 'red' });
+const bellSvg = createSvgString(Bell, { 
+  size: 'lg', 
+  primaryFill: '#3b82f6', 
+  secondaryFill: '#93c5fd' 
+});
+const githubSvg = createSvgString(Github, { size: 'lg' });
+```
+
+### Benefits
+
+- **Smaller bundle size**: Only include the exact icon variants you need
+- **Faster builds**: Less code to process and bundle
+- **Better tree-shaking**: Pre-filtered packages are easier for bundlers to optimize
+- **Type safety**: Each package has its own TypeScript definitions

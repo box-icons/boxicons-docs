@@ -1,87 +1,41 @@
-# Individual Packages
+# Individual packages
 
-For smaller bundle sizes, you can install only the specific icon packs you need. All packages are scoped under `@boxicons-pro`.
+One package per pack, style and weight. They're small, and their components take no `pack`, `style` or `weight` prop.
 
-### Package Naming Convention
+## Names
+
 ```
 @boxicons-pro/vue-{pack}-{style}[-{weight}]
 ```
 
-- Weight is omitted for normal (400) weight
-- `thin` suffix for 200 weight
-- `bold` suffix for 700 weight
+- **Weight** is left out for regular (400): `vue-basic-sharp`, `vue-basic-sharp-bold`.
+- **Stroke packs** have no weight: `vue-stroke-sharp`, `vue-stroke-duotone-curved`.
+- **Brands** is one package: `vue-brands`.
 
-### Available Packages
+| Part | Values |
+|------|--------|
+| Pack | `basic`, `filled`, `duotone`, `duotone-solid`, `duotone-mix`, `stroke`, `stroke-duotone` |
+| Style | `regular`, `sharp`, `curved`, `rounded0`, `rounded1`, `rounded2`, `rounded3` |
+| Weight | `thin`, `extralight`, `light`, `bold` |
 
-#### Basic Icons
+## Install
+
 ```bash
-npm install @boxicons-pro/vue-basic-regular
-npm install @boxicons-pro/vue-basic-regular-thin
-npm install @boxicons-pro/vue-basic-regular-bold
-npm install @boxicons-pro/vue-basic-rounded
-npm install @boxicons-pro/vue-basic-rounded-thin
-npm install @boxicons-pro/vue-basic-rounded-bold
-npm install @boxicons-pro/vue-basic-sharp
-npm install @boxicons-pro/vue-basic-sharp-thin
-npm install @boxicons-pro/vue-basic-sharp-bold
+npm install @boxicons-pro/vue-basic-rounded2-bold@4
+npm install @boxicons-pro/vue-duotone-sharp@4
+npm install @boxicons-pro/vue-stroke-curved@4
 ```
 
-#### Filled Icons
-```bash
-npm install @boxicons-pro/vue-filled-regular
-npm install @boxicons-pro/vue-filled-regular-thin
-npm install @boxicons-pro/vue-filled-regular-bold
-npm install @boxicons-pro/vue-filled-rounded
-npm install @boxicons-pro/vue-filled-sharp
-# ... and more
-```
+You need the [registry set up](/vue/pro/install#set-up-the-registry) first. Not sure of the name? `npx @boxicons/cli` asks and installs the right one.
 
-#### Duotone Icons
-```bash
-npm install @boxicons-pro/vue-duotone-regular
-npm install @boxicons-pro/vue-duotone-regular-thin
-npm install @boxicons-pro/vue-duotone-regular-bold
-npm install @boxicons-pro/vue-duotone-rounded
-npm install @boxicons-pro/vue-duotone-sharp
-# ... and more
-```
----
-
-#### Brands
-```bash
-npm install @boxicons-pro/vue-brands
-```
-
----
-
-### Usage with Individual Packages
+## Use
 
 ```vue
 <script setup>
-// Import from specific packages
-import { Alarm } from '@boxicons-pro/vue-basic-regular';
-import { Heart } from '@boxicons-pro/vue-filled-rounded-bold';
-import { Bell } from '@boxicons-pro/vue-duotone-solid-sharp-thin';
-import { Github } from '@boxicons-pro/vue-brands';
+import { Alarm } from '@boxicons-pro/vue-basic-rounded2-bold';
 </script>
 
 <template>
-  <div>
-    <Alarm size="lg" />
-    <Heart size="lg" fill="red" />
-    <Bell 
-      size="lg" 
-      primaryFill="#3b82f6" 
-      secondaryFill="#93c5fd" 
-    />
-    <Github size="lg" />
-  </div>
+  <Alarm size="lg" />
 </template>
 ```
-
-### Benefits
-
-- **Smaller bundle size**: Only include the exact icon variants you need
-- **Faster builds**: Less code to process and bundle
-- **Better tree-shaking**: Pre-filtered packages are easier for bundlers to optimize
-- **Type safety**: Each package has its own TypeScript definitions

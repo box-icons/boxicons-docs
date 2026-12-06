@@ -1,0 +1,55 @@
+import { VersionPicker } from '../components/VersionPicker'
+
+# Upgrade to v4
+
+<VersionPicker defaultVersion="4" />
+
+Need to go back? Choose v3 above, or read [Use Boxicons v3](/v3).
+
+## What changed
+
+### Styles
+
+`rounded` is now four levels, `rounded0` to `rounded3`, and there's a new `curved` style. Change `style="rounded"` to one of the levels. Individual packages are renamed too: `react-basic-rounded-bold` becomes `react-basic-rounded0-bold`.
+
+### Weights
+
+There are five weights. The names `thin`, `normal` and `bold` still work, but the numbers moved: **thin is 100** (it was 200), and 200 is now extralight. Check any code that sets `weight={200}`.
+
+### Vue and Svelte
+
+In Vue, set the icon style with `iconStyle` (a plain `style="sharp"` still works). In Svelte, `style` is the icon style, so inline CSS moves to `cssStyle`.
+
+### JavaScript
+
+| v3 | v4 |
+|---|---|
+| `createSvgString(Alarm, options)` | `renderIcon(Alarm, options)` |
+| `createElement(Alarm)` | Set `innerHTML` to `renderIcon(Alarm)` |
+| `data-bx-size`, `data-bx-fill`, `data-bx-pack` … | The same |
+
+### TypeScript
+
+`BoxIconProps` is now `IconProps`.
+
+### Component names
+
+Icons named like reserved words no longer get a suffix: `ReactIcon` is now `React`. Rename it as you import it if it clashes:
+
+```js
+import { React as ReactIcon } from '@boxicons/react';
+```
+
+### Icon font
+
+The stylesheets moved, and rounded classes carry their level (`bxr` becomes `bxr0` to `bxr3`). See [Font](/font/usage).
+
+### Accessibility
+
+Icons are hidden from screen readers unless you give them a `title`.
+
+## New in v4
+
+- Stroke and Stroke Duotone packs, with `strokeWidth`
+- A `gradient` prop on the fill packs (Pro)
+- The [MCP server](/mcp), [Animate](/animate) and [Boxes](/boxes)

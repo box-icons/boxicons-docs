@@ -1,38 +1,40 @@
 # Colors
 
-Use the `fill` prop to change the icon color (defaults to `currentColor`):
-
-```tsx
-<Alarm fill="#ff0000" />
-<Alarm fill="rgb(0, 128, 255)" />
-<Alarm fill="currentColor" /> {/* Inherits text color */}
-```
-#### Customizing Duotone Colors
+Icons follow the text colour. Change it with `fill`:
 
 ```jsx
-// Customizing duotone each layer color and opacity
-<Alarm 
-  pack="duotone"
-  primaryFill="#1E40AF"      // Primary layer color (foreground)
-  primaryOpacity={1}          // Primary layer opacity
-  secondaryFill="#3B82F6"    // Secondary layer color (background)
-  secondaryOpacity={0.4}      // Secondary layer opacity
-/>
-
-// Customizing duotone whole svg
-<Alarm 
-  pack="duotone"
-  fill="#3B82F6"
-  opacity={0.8}
-  />
+<Alarm fill="#ff0000" />
+<Alarm fill="currentColor" />
 ```
 
+## Stroke packs
 
-### Opacity
+Line icons take `fill` or `stroke` for the colour, and `strokeWidth` for the line:
 
-Control transparency with the `opacity` prop:
+```jsx
+<Alarm pack="stroke" stroke="#ff0000" strokeWidth={2} />
+```
 
-```tsx
+## Duotone
+
+Colour each layer, or the whole icon with `fill`:
+
+```jsx
+<Alarm pack="duotone" primaryFill="#1e40af" secondaryFill="#3b82f6" secondaryOpacity={0.4} />
+```
+
+`stroke-duotone` takes `stroke` for its lines and `secondaryFill` for its fill.
+
+## Gradient
+
+The fill packs take a `gradient`: each layer fades from top to bottom. The Stroke packs ignore it.
+
+```jsx
+<Alarm gradient={{ top: { from: '#5b5b5e', to: '#161617' } }} />
+```
+
+## Opacity
+
+```jsx
 <Alarm opacity={0.5} />
-<Alarm opacity="0.75" />
 ```

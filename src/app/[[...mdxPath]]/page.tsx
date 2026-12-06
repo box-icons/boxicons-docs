@@ -18,6 +18,8 @@ export default async function Page(props) {
   const { default: MDXContent, toc, metadata } = result
   return (
     <Wrapper toc={toc} metadata={metadata}>
+      {/* What DocSearch filters on. */}
+      <span hidden data-pagefind-filter={`version:${params.mdxPath?.[0] === 'v3' ? 'v3' : 'v4'}`} />
       <MDXContent {...props} params={params} />
     </Wrapper>
   )

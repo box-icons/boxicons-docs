@@ -1,23 +1,14 @@
-
 # Rotation & Flipping
 
-### Flip
-
-Mirror icons horizontally or vertically:
-
-```javascript
-import { createSvgString, Alarm } from '@boxicons-pro/js';
-
-createSvgString(Alarm, { flip: 'horizontal' }); // Mirrors left-to-right
-createSvgString(Alarm, { flip: 'vertical' });   // Mirrors top-to-bottom
+```js
+renderIcon(Alarm, { rotate: 45 });
+renderIcon(Alarm, { flip: 'horizontal' });
+renderIcon(Alarm, { flip: 'vertical' });
 ```
 
-### Rotate
+With `getIcons`:
 
-Rotate icons by any degree:
-
-```javascript
-createSvgString(Alarm, { rotate: 45 });       // Rotates 45 degrees
-createSvgString(Alarm, { rotate: '90' });     // Rotates 90 degrees
-createSvgString(Alarm, { rotate: '180deg' }); // Also accepts "deg" suffix
+```html
+<i data-bx="alarm" data-bx-rotate="45"></i>
+<i data-bx="alarm" data-bx-flip="horizontal"></i>
 ```

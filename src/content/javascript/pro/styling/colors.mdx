@@ -1,40 +1,34 @@
 # Colors
 
-Use the `fill` option to change the icon color (defaults to `currentColor`):
+Icons follow the text colour. Change it with `fill`:
 
-```javascript
-import { createSvgString, Alarm } from '@boxicons-pro/js';
-
-createSvgString(Alarm, { fill: '#ff0000' });
-createSvgString(Alarm, { fill: 'rgb(0, 128, 255)' });
-createSvgString(Alarm, { fill: 'currentColor' }); // Inherits text color
+```js
+renderIcon(Alarm, { fill: '#ff0000' });
+renderIcon(Alarm, { opacity: 0.5 });
 ```
 
-#### Customizing Duotone Colors
+Line icons take `fill` or `stroke`, and `strokeWidth`:
 
-```javascript
-// Customizing duotone each layer color and opacity
-createSvgString(Alarm, {
-  pack: 'duotone',
-  primaryFill: '#1E40AF',      // Primary layer color (foreground)
-  primaryOpacity: 1,            // Primary layer opacity
-  secondaryFill: '#3B82F6',    // Secondary layer color (background)
-  secondaryOpacity: 0.4         // Secondary layer opacity
-});
-
-// Customizing duotone whole svg
-createSvgString(Alarm, {
-  pack: 'duotone',
-  fill: '#3B82F6',
-  opacity: 0.8
-});
+```js
+renderIcon(Alarm, { pack: 'stroke', stroke: '#ff0000', strokeWidth: 2 });
 ```
 
-### Opacity
+## Duotone
 
-Control transparency with the `opacity` option:
+```js
+renderIcon(Alarm, { pack: 'duotone', primaryFill: '#1e40af', secondaryFill: '#3b82f6', secondaryOpacity: 0.4 });
+```
 
-```javascript
-createSvgString(Alarm, { opacity: 0.5 });
-createSvgString(Alarm, { opacity: '0.75' });
+## Gradient
+
+The fill packs take a `gradient`; the Stroke packs ignore it.
+
+```js
+renderIcon(Alarm, { gradient: { top: { from: '#5b5b5e', to: '#161617' } } });
+```
+
+## With getIcons
+
+```html
+<i data-bx="alarm" data-bx-fill="#ff0000"></i>
 ```

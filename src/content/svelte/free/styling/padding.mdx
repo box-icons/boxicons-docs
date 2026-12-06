@@ -1,11 +1,9 @@
 # Remove Padding
 
-Remove the default 2px padding around icons for a tighter fit:
+Crop the space around the icon for a tighter fit:
 
 ```svelte
-<script>
-  import { Alarm } from '@boxicons/svelte';
-</script>
-
-<Alarm removePadding={true} />
+<Alarm removePadding />
 ```
+
+The crop follows the weight, so thin and bold icons both end up tight.

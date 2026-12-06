@@ -17,10 +17,12 @@ You can apply an animation to an icon by adding one of the animation classes dir
 
 ### Available animation classes
 
+> In v4, `bx-burst` and `bx-bounce` are named `bx-bursting` and `bx-bouncing` (plus `-hover`), because `burst` and `bounce` are icon names.
+
 * `bx-spin`
 * `bx-tada`
 * `bx-flashing`
-* `bx-burst`
+* `bx-bursting`
 * `bx-fade-left`
 * `bx-fade-right`
 * `bx-fade-up`
@@ -28,17 +30,17 @@ You can apply an animation to an icon by adding one of the animation classes dir
 * `bx-breathe`
 * `bx-beat`
 * `bx-wiggle`
-* `bx-bounce`
+* `bx-bouncing`
 
 ```html copy
-<i class="bxf bx-thumb-up bx-spin"></i>
-<i class="bxf bx-thumb-up bx-tada"></i>
-<i class="bxf bx-thumb-up bx-bounce"></i>
+<i class="bxf bx-golf-ball bx-spin"></i>
+<i class="bxf bx-golf-ball bx-tada"></i>
+<i class="bxf bx-golf-ball bx-bouncing"></i>
 ```
 <div className="icon-display">
 <i className="bxdocs bxrf-200-golf-ball bx-spin"></i>
 <i className="bxdocs bxrf-200-golf-ball bx-tada"></i>
-<i className="bxdocs bxrf-200-golf-ball bx-bounce"></i>
+<i className="bxdocs bxrf-200-golf-ball bx-bouncing"></i>
 </div>
 
 These animations run continuously by default.
@@ -52,25 +54,24 @@ If you only want the animation to play when the user hovers over the icon, use t
 * `bx-spin-hover`
 * `bx-tada-hover`
 * `bx-flashing-hover`
-* `bx-burst-hover`
+* `bx-bursting-hover`
 * `bx-fade-left-hover`
 * `bx-fade-right-hover`
 * `bx-fade-up-hover`
 * `bx-fade-down-hover`
 * `bx-breathe-hover`
-* `bx-beat-hover`
 * `bx-wiggle-hover`
-* `bx-bounce-hover`
+* `bx-bouncing-hover`
 
 ```html copy
-<i class="bxf bx-thumb-up bx-spin-hover"></i>
-<i class="bxf bx-thumb-up bx-tada-hover"></i>
-<i class="bxf bx-thumb-up bx-bounce-hover"></i>
+<i class="bxf bx-golf-ball bx-spin-hover"></i>
+<i class="bxf bx-golf-ball bx-tada-hover"></i>
+<i class="bxf bx-golf-ball bx-bouncing-hover"></i>
 ```
 <div className="icon-display">
 <i className="bxdocs bxrf-200-golf-ball bx-spin-hover"></i>
 <i className="bxdocs bxrf-200-golf-ball bx-tada-hover"></i>
-<i className="bxdocs bxrf-200-golf-ball bx-bounce-hover"></i>
+<i className="bxdocs bxrf-200-golf-ball bx-bouncing-hover"></i>
 </div>
 
 
@@ -83,7 +84,7 @@ Because these are pure CSS animations, you can fully control them using standard
 
 ```html copy
 <i
-  class="bxf bx-thumb-up bx-spin"
+  class="bxf bx-golf-ball bx-spin"
   style="animation-duration: 2s; animation-iteration-count: 1;"
 ></i>
 ```

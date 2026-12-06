@@ -1,77 +1,43 @@
-# Individual Packages
+# Individual packages
 
-For smaller bundle sizes, you can install only the specific icon packs you need. All packages are scoped under `@boxicons-pro`.
+One package per pack, style and weight. They're small, and their components take no `pack`, `style` or `weight` prop.
 
+## Names
 
-### Package Naming Convention
 ```
 @boxicons-pro/react-{pack}-{style}[-{weight}]
 ```
 
-- Weight is omitted for normal (400) weight
-- `thin` suffix for 200 weight
-- `bold` suffix for 700 weight
+- **Weight** is left out for regular (400): `react-basic-sharp`, `react-basic-sharp-bold`.
+- **Stroke packs** have no weight: `react-stroke-sharp`, `react-stroke-duotone-curved`.
+- **Brands** is one package: `react-brands`.
 
-### Available Packages
+| Part | Values |
+|------|--------|
+| Pack | `basic`, `filled`, `duotone`, `duotone-solid`, `duotone-mix`, `stroke`, `stroke-duotone` |
+| Style | `regular`, `sharp`, `curved`, `rounded0`, `rounded1`, `rounded2`, `rounded3` |
+| Weight | `thin`, `extralight`, `light`, `bold` |
 
-#### Basic Icons
+## Install
+
 ```bash
-npm install @boxicons-pro/react-basic-regular
-npm install @boxicons-pro/react-basic-regular-thin
-npm install @boxicons-pro/react-basic-regular-bold
-npm install @boxicons-pro/react-basic-rounded
-npm install @boxicons-pro/react-basic-rounded-thin
-npm install @boxicons-pro/react-basic-rounded-bold
-npm install @boxicons-pro/react-basic-sharp
-npm install @boxicons-pro/react-basic-sharp-thin
-npm install @boxicons-pro/react-basic-sharp-bold
+npm install @boxicons-pro/react-basic-rounded2-bold@4
+npm install @boxicons-pro/react-duotone-sharp@4
+npm install @boxicons-pro/react-stroke-curved@4
 ```
 
-#### Filled Icons
-```bash
-npm install @boxicons-pro/react-filled-regular
-npm install @boxicons-pro/react-filled-regular-thin
-npm install @boxicons-pro/react-filled-regular-bold
-npm install @boxicons-pro/react-filled-rounded
-npm install @boxicons-pro/react-filled-sharp
-# ... and more
-```
+You need the [registry set up](/react/pro/install#set-up-the-registry) first. Not sure of the name? `npx @boxicons/cli` asks and installs the right one.
 
-#### Duotone Icons
-```bash
-npm install @boxicons-pro/react-duotone-regular
-npm install @boxicons-pro/react-duotone-regular-thin
-npm install @boxicons-pro/react-duotone-regular-bold
-npm install @boxicons-pro/react-duotone-rounded
-npm install @boxicons-pro/react-duotone-sharp
-# ... and more
-```
----
-
-#### Brands
-```bash
-npm install @boxicons-pro/react-brands
-```
-
----
-
-### Usage with Individual Packages
+## Use
 
 ```jsx
-// Import from specific package
-import { Alarm } from '@boxicons-pro/react-basic-regular';
-import { Heart } from '@boxicons-pro/react-filled-rounded-bold';
-import { Bell } from '@boxicons-pro/react-duotone-solid-sharp-thin';
-import { Github } from '@boxicons-pro/react-brands';
+import { Alarm } from '@boxicons-pro/react-basic-rounded2-bold';
 
-function App() {
+export default function App() {
   return (
-    <div>
+    <>
       <Alarm size="lg" />
-      <Heart size="lg" fill="red" />
-      <Bell size="lg" primaryFill="#3b82f6" secondaryFill="#93c5fd" />
-      <Github size="lg" />
-    </div>
+    </>
   );
 }
 ```

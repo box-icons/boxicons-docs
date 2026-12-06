@@ -1,0 +1,29 @@
+import { BoxCard, BoxCards } from '../../../components/BoxCard'
+import Link from 'next/link'
+
+# Svelte Package (v3)
+Svelte icon components built from Boxicons SVG files with full tree-shaking support.
+
+The library provides Svelte 4+ components for all Boxicons. It includes basic and filled icon packs along with brands pack. Fully typed with TypeScript support.
+
+The Icon Components are Tree-shakable, so only the icons you import will be included in your final bundle.
+
+<BoxCards cols={2}>
+<BoxCard
+   icon={
+ <svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<path d="M20 7h-1.21c.13-.41.21-.9.21-1.5C19 3.57 17.43 2 15.5 2c-1.62 0-2.7 1.48-3.4 3.09C11.41 3.58 10.27 2 8.5 2 6.57 2 5 3.57 5 5.5c0 .6.08 1.09.21 1.5H4c-1.1 0-2 .9-2 2s.9 2 2 2h16c1.1 0 2-.9 2-2s-.9-2-2-2m-4.5-3c.83 0 1.5.67 1.5 1.5C17 7 16.37 7 16 7h-2.48c.51-1.58 1.25-3 1.98-3M7 5.5C7 4.67 7.67 4 8.5 4c.89 0 1.71 1.53 2.2 3H8c-.37 0-1 0-1-1.5M5 13H4v7c0 1.1.9 2 2 2h5v-9zm13 0h-5v9h5c1.1 0 2-.9 2-2v-7z"></path>
+</svg>} title="Free Package"
+    href="/v3/svelte/free/install"
+    description="Use basic and filled icon packs with the free version of Boxicons Svelte package."
+  /><BoxCard
+     icon={ <svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
+fill="currentColor" viewBox="0 0 24 24" >
+<path d="M20.33 3.06a1 1 0 0 0-1.11.32L16 7.4l-3.22-4.02c-.38-.47-1.18-.47-1.56 0L8 7.4 4.78 3.38c-.27-.33-.71-.46-1.11-.32S3 3.58 3 4v11h18V4c0-.42-.27-.8-.67-.94M3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2H3z"></path>
+</svg>
+  } title="Pro Package"
+    href="/v3/svelte/pro/install"
+    description="Use all icon packs, styles, and weights with the Pro version of Boxicons Svelte package."
+  />
+</BoxCards>

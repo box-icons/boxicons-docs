@@ -1,5 +1,4 @@
-import { Cards } from 'nextra/components'
-import {BoxCard} from '../../components/BoxCard'
+import { BoxCard, BoxCards } from '../../components/BoxCard'
 import Link from 'next/link'
 
 # Vanilla JavaScript Package
@@ -9,11 +8,8 @@ JavaScript icon library built from Boxicons SVG files with full tree-shaking sup
 The library provides SVG string generation, DOM element creation, and auto-replacement functionality similar to Lucide icons. It includes basic and filled icon packs along with brands pack.
 
 The Icon Components are Tree-shakable, so only the icons you import will be included in your final bundle.
-<br/>
 
----
-<br/>
-<Cards >
+<BoxCards cols={2}>
 <BoxCard
     icon={
  <svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
@@ -22,7 +18,7 @@ fill="currentColor" viewBox="0 0 24 24" >
 </svg>}
     title="Free Package"
     href="/javascript/free/install"
-    description="Use basic and filled icon packs with the free version of Boxicons JavaScript package."
+    description="Use the Basic, Filled and Brands packs with the free version of Boxicons JavaScript package."
   /><BoxCard
     icon={ <svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24"  
 fill="currentColor" viewBox="0 0 24 24" >
@@ -33,4 +29,4 @@ fill="currentColor" viewBox="0 0 24 24" >
     href="/javascript/pro/install"
     description="Use all icon packs, styles, and weights with the Pro version of Boxicons JavaScript package."
   />
-</Cards>
+</BoxCards>

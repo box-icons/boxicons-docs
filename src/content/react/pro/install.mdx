@@ -1,181 +1,140 @@
 import { Callout } from 'nextra/components'
 
-# React Pro Package
+# React Pro package
 
-The Boxicons Pro React package provides over 50,000 icon variations as highly optimized, tree-shakable components. It's the most efficient way to use Boxicons in modern React applications.
+Every Boxicons v4 icon in every pack, style and weight, as React components. Needs React 16.8 or later and a [Boxicons Pro](https://boxicons.com/pricing) plan.
 
-## Installation
+## Set up the registry
 
-To access the Pro registry, you must first configure your `.npmrc` file with your API key. You can find your key in your [Account Settings](https://boxicons.com/account/settings).
+Pro packages come from the Boxicons registry. Create an API key in your [account settings](https://boxicons.com/account/settings), then add a `.npmrc` next to your `package.json`:
 
-1. Add the following to your `.npmrc`:
 ```bash
 @boxicons-pro:registry=https://npm.boxicons.com/
-//npm.boxicons.com/:_authToken=YOUR_API_KEY
+//npm.boxicons.com/:_authToken=${BOXICONS_API_KEY}
 ```
 
-2. Install the main package:
+Set `BOXICONS_API_KEY` in your environment so the key never lands in a file. Never commit a key.
+
+## Install
+
 ```bash
-# Using npm
-npm install @boxicons-pro/react
-
-# Using yarn
-yarn add @boxicons-pro/react
-
-# Using pnpm
-pnpm add @boxicons-pro/react
+npm install @boxicons-pro/react@4
+# or
+yarn add @boxicons-pro/react@4
+# or
+pnpm add @boxicons-pro/react@4
 ```
 
-<Callout type="warning">
-  Ensure your API key remains secure. Avoid committing it directly to public repositories; consider using environment variables for CI/CD environments.
+<Callout type="info">
+  The main package holds every variant. If your project uses one look, an [individual package](/react/pro/individual) is a much smaller install.
 </Callout>
 
----
+> Need the previous release? Use the version switch at the top of the page, or see [Use Boxicons v3](/v3).
 
-## Quick Start
+## Use
 
 ```jsx
 import { Alarm, Home, User } from '@boxicons-pro/react';
 
-function App() {
+export default function App() {
   return (
-    <div>
-      <Alarm size="lg" />
-      <Home weight="thin" color="#3b82f6" />
-      <User pack="filled" style="rounded" />
-    </div>
+    <>
+      <Alarm />
+      <Home weight="thin" />
+      <User pack="duotone" style="sharp" />
+    </>
   );
 }
 ```
 
----
+Import one file to skip the index:
 
-## Performance & Tree-Shaking
-
-The package supports multiple import methods to suit your development and production needs.
-
-### Method 1: Named Imports (Best for DX)
-Ideal for development. Modern bundlers (Vite, Webpack 5) will tree-shake unused icons in production, though initial dev build times may be slightly longer.
-```jsx
-import { Alarm, Home } from '@boxicons-pro/react';
-```
-
-### Method 2: Direct Imports (Best for cold-start performance)
-Guarantees that only the code for the specific icon is loaded, bypassing the barrel file entirely.
-```jsx
+```js
 import { Alarm } from '@boxicons-pro/react/icons/Alarm';
 ```
 
-### Method 3: Granular Packages (Best for bundle size)
-If your project only uses a specific style (e.g., Rounded-Bold), you can install that variant specifically to minimize the dependency graph.
-```jsx
-import { Alarm } from '@boxicons-pro/react-basic-rounded-bold';
-```
+## Packs
 
----
-
-## Icon Packs
-
-Boxicons Pro includes multiple icon packs:
-
-| Pack | Description |
-|------|-------------|
-| `basic` | Simple line icons (default) |
-| `filled` | Solid filled icons |
-| `duotone` | Two-tone icons with primary and secondary colors |
-| `duotone-mix` | Duotone icons with mixed styling |
-| `duotone-solid` | Duotone icons with solid styling |
-| `brands` | Brand and logo icons |
+| Pack | What it is |
+|------|------------|
+| `basic` | Outline icons (default) |
+| `filled` | Solid icons |
+| `stroke` | Line icons drawn with live strokes, so you set the line width |
+| `duotone` | Two layers, outline based |
+| `duotone-solid` | Two solid layers |
+| `duotone-mix` | Two layers, mixed solid and outline |
+| `stroke-duotone` | Live strokes over a filled layer |
+| `brands` | Brand logos |
 
 ```jsx
-<Alarm pack="basic" />
 <Alarm pack="filled" />
-<Alarm pack="duotone" />
 <Alarm pack="duotone-mix" />
-<Alarm pack="duotone-solid" />
+<Alarm pack="stroke-duotone" strokeWidth={1} />
 ```
-
----
 
 ## Styles
 
-Each pack (except brands) supports three styles:
-
-| Style | Description |
-|-------|-------------|
-| `regular` | Default rounded corners |
-| `rounded` | More pronounced rounded corners |
-| `sharp` | Sharp, angular corners |
+| Style | What it is |
+|-------|------------|
+| `regular` | The default look |
+| `sharp` | Square corners |
+| `curved` | Soft, curved corners |
+| `rounded0` – `rounded3` | Rounded, with four corner levels |
 
 ```jsx
-<Alarm style="regular" />
-<Alarm style="rounded" />
-<Alarm style="sharp" />
+<Alarm style="curved" />
+<Alarm style="rounded2" />
 ```
 
----
+`style` is the icon style. For inline CSS use `cssStyle`, or pass `style` an object.
 
 ## Weights
 
-Icons come in three weights:
+| Name | Value |
+|------|-------|
+| `thin` | 100 |
+| `extralight` | 200 |
+| `light` | 300 |
+| `regular` (default) | 400 |
+| `bold` | 700 |
 
-| Weight | Name | Description |
-|--------|------|-------------|
-| 200 | `thin` | Light, thin strokes |
-| 400 | `normal` | Default weight (no suffix needed) |
-| 700 | `bold` | Heavy, bold strokes |
+The Stroke packs have no weights: use `strokeWidth`.
 
 ```jsx
-// Using weight names
-<Alarm weight="thin" />
-<Alarm weight="normal" />  // default
 <Alarm weight="bold" />
-
-// Using numeric values
-<Alarm weight={200} />
-<Alarm weight={400} />
-<Alarm weight={700} />
+<Alarm weight={300} />
 ```
 
----
-### Naming Convention
+## Icon names
 
-Icon names are converted from kebab-case SVG filenames to PascalCase:
+Icon names become PascalCase components:
 
-| SVG File | Component Name |
-|----------|---------------|
-| `bx-alarm.svg` | `<Alarm />` |
-| `bx-alarm-clock.svg` | `<AlarmClock />` |
-| `bx-twitter.svg` | `<Twitter />` |
-| `bx-8-ball.svg` | `<Icon8Ball />` |
+| Icon | Component |
+|------|-----------|
+| `alarm` | `Alarm` |
+| `golf-ball` | `GolfBall` |
+| `500px` | `Icon500px` |
 
+Names that start with a number get the `Icon` prefix. Two icons whose names differ only in case can't share a file name, so one of them also gets the prefix.
 
+## Props
 
-## Props Reference
-
-### Common Props
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `pack` | `'basic' \| 'filled' \| 'duotone' \| 'duotone-mix' \| 'duotone-solid' \| 'brands'` | `'basic'` | Icon pack to use |
-| `style` | `'regular' \| 'rounded' \| 'sharp'` | `'regular'` | Icon style variant |
-| `weight` | `'thin' \| 'normal' \| 'bold' \| 200 \| 400 \| 700` | `'normal'` | Icon stroke weight |
-| `size` | `IconSize` | `'base'` | Preset size (see size table below) |
-| `width` | `number \| string` | - | Custom width (overrides size) |
-| `height` | `number \| string` | - | Custom height (overrides size) |
-| `fill` | `string` | `'currentColor'` | Fill color |
-| `opacity` | `number \| string` | - | Overall opacity (0-1) |
-| `flip` | `'horizontal' \| 'vertical'` | - | Flip direction |
-| `rotate` | `number \| string` | - | Rotation in degrees |
-| `removePadding` | `boolean` | `false` | Remove icon padding by adjusting viewBox |
-| `className` | `string` | - | CSS class name |
-| `cssStyle` | `React.CSSProperties` | - | Inline styles object |
-
-### Duotone-specific Props
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `primaryFill` | `string` | `'currentColor'` | Primary layer fill color |
-| `primaryOpacity` | `number \| string` | `1` | Primary layer opacity |
-| `secondaryFill` | `string` | `'currentColor'` | Secondary layer fill color |
-| `secondaryOpacity` | `number \| string` | `0.4` | Secondary layer opacity |
+| Prop | Type | Default | What it does |
+|------|------|---------|--------------|
+| `pack` | `'basic' \| 'filled' \| 'stroke' \| 'duotone' \| 'duotone-solid' \| 'duotone-mix' \| 'stroke-duotone' \| 'brands'` | `'basic'` | Icon pack |
+| `style` | `'regular' \| 'sharp' \| 'curved' \| 'rounded0' \| 'rounded1' \| 'rounded2' \| 'rounded3'` | `'regular'` | Icon style |
+| `weight` | `'thin' \| 'extralight' \| 'light' \| 'regular' \| 'bold'` or `100`, `200`, `300`, `400`, `700` | `'regular'` | Weight (not for the Stroke packs) |
+| `size` | `'xs'` … `'5xl'` or a number | `'base'` (24) | Preset size, or pixels |
+| `width`, `height` | `number \| string` | - | Custom size, overrides `size` |
+| `fill` | `string` | `'currentColor'` | Icon colour |
+| `opacity` | `number \| string` | - | Whole icon's opacity |
+| `primaryFill`, `primaryOpacity` | `string`, `number \| string` | `fill`, `1` | Duotone: the top layer |
+| `secondaryFill`, `secondaryOpacity` | `string`, `number \| string` | `fill`, `0.4` | Duotone: the bottom layer |
+| `gradient` | `IconGradient` | - | Gradient on the fill packs |
+| `stroke` | `string` | `fill` | Stroke packs: line colour |
+| `strokeWidth` | `number \| string` | `1.5` | Stroke packs: line width |
+| `strokeLinecap`, `strokeLinejoin` | SVG values | the style's own | Stroke packs: line ends and corners |
+| `flip` | `'horizontal' \| 'vertical'` | - | Mirror the icon |
+| `rotate` | `number \| string` | - | Degrees |
+| `removePadding` | `boolean` | `false` | Crop the space around the icon |
+| `title` | `string` | - | Accessible name (icons are hidden from screen readers without one) |

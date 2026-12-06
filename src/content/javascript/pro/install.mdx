@@ -1,233 +1,143 @@
-import { Callout } from 'nextra/components'
+# JavaScript Pro package
 
-# Javascript Pro Package
+Every Boxicons v4 icon in every pack, style and weight, for plain JavaScript. Needs a [Boxicons Pro](https://boxicons.com/pricing) plan.
 
-The Boxicons Pro JavaScript library is a lightweight, framework-agnostic package for generating SVG icons. It provides direct access to 50,000+ variations and supports SVG string generation, DOM manipulation, and auto-replacement.
+## Set up the registry
 
-## Installation
+Pro packages come from the Boxicons registry. Create an API key in your [account settings](https://boxicons.com/account/settings), then add a `.npmrc` next to your `package.json`:
 
-To access the Pro registry, configure your `.npmrc` file with your API key. You can find your key in your [Account Settings](https://boxicons.com/account/settings).
-
-1. Add the following to your `.npmrc`:
 ```bash
 @boxicons-pro:registry=https://npm.boxicons.com/
-//npm.boxicons.com/:_authToken=YOUR_API_KEY
+//npm.boxicons.com/:_authToken=${BOXICONS_API_KEY}
 ```
-<Callout type="warning">
-  Ensure your API key remains secure. Avoid committing it directly to public repositories; consider using environment variables for CI/CD environments.
-</Callout>
 
+Set `BOXICONS_API_KEY` in your environment so the key never lands in a file. Never commit a key.
 
+## Install
 
-2. Install the main package:
 ```bash
-# Using npm
-npm install @boxicons-pro/js
-
-# Using yarn
-yarn add @boxicons-pro/js
-
-# Using pnpm
-pnpm add @boxicons-pro/js
+npm install @boxicons-pro/js@4
+# or
+yarn add @boxicons-pro/js@4
+# or
+pnpm add @boxicons-pro/js@4
 ```
 
----
+> Need the previous release? Use the version switch at the top of the page, or see [Use Boxicons v3](/v3).
 
-## Quick Start
+## SVG strings
 
-The library provides multiple ways to render icons.
+`renderIcon` returns the icon's SVG markup:
 
-### SVG String Generation
-```javascript
-import { createSvgString, Alarm, Home } from '@boxicons-pro/js';
+```js
+import { renderIcon, Alarm } from '@boxicons-pro/js';
 
-// Simple usage
-const alarmSvg = createSvgString(Alarm);
-
-// With customization
-const homeSvg = createSvgString(Home, {
+document.querySelector('#icon').innerHTML = renderIcon(Alarm, {
   size: 'lg',
-  fill: '#3b82f6',
-  weight: 'thin'
+  fill: '#7c3aed',
+  style: 'rounded2',
+  weight: 'bold',
 });
 ```
 
-### Direct SVG Access
-Icons are exported as objects containing the path data, allowing for custom rendering logic if needed.
-```javascript
-import { Alarm } from '@boxicons-pro/js';
+## Replace elements
 
-console.log(Alarm.name); // "alarm"
-console.log(Alarm.paths.basic.regular.normal); // SVG path data string
+Mark up your icons, then call `getIcons` once the page has loaded:
+
+```html
+<i data-bx="alarm"></i>
+<i data-bx="home" data-bx-pack="filled" data-bx-size="lg"></i>
 ```
 
----
+```js
+import { getIcons, Alarm, Home } from '@boxicons-pro/js';
 
-## Performance
-
-The library is fully tree-shakable. When using modern bundlers, only the icons you explicitly import will be included in your final bundle.
-
-### Method 1: Named Imports
-```javascript
-import { Alarm, Heart } from '@boxicons-pro/js';
+getIcons({ icons: { Alarm, Home } });
 ```
 
-### Method 2: Granular Packages
-```javascript
-import { Alarm } from '@boxicons-pro/js-basic-regular-bold';
+Options: `data-bx-pack`, `data-bx-size`, `data-bx-fill`, `data-bx-stroke`, `data-bx-stroke-width`, `data-bx-opacity`, `data-bx-flip`, `data-bx-rotate`, `data-bx-title`, `data-bx-style`, `data-bx-weight`, `data-bx-primary-fill`, `data-bx-secondary-fill`.
+
+`getIcons` also takes `attrs` (options for every icon), `root` (where to look) and `nameAttr` (another attribute than `data-bx`).
+
+## Packs
+
+| Pack | What it is |
+|------|------------|
+| `basic` | Outline icons (default) |
+| `filled` | Solid icons |
+| `stroke` | Line icons drawn with live strokes, so you set the line width |
+| `duotone` | Two layers, outline based |
+| `duotone-solid` | Two solid layers |
+| `duotone-mix` | Two layers, mixed solid and outline |
+| `stroke-duotone` | Live strokes over a filled layer |
+| `brands` | Brand logos |
+
+```js
+renderIcon(Alarm, { pack: 'filled' });
+renderIcon(Alarm, { pack: 'stroke', strokeWidth: 2 });
 ```
-
----
-
-## Icon Packs
-
-Boxicons Pro includes multiple icon packs:
-
-| Pack | Description |
-|------|-------------|
-| `basic` | Simple line icons (default) |
-| `filled` | Solid filled icons |
-| `duotone` | Two-tone icons with primary and secondary colors |
-| `duotone-mix` | Duotone icons with mixed styling |
-| `duotone-solid` | Duotone icons with solid styling |
-| `brands` | Brand and logo icons |
-
-```javascript
-createSvgString(Alarm, { pack: 'basic' });
-createSvgString(Alarm, { pack: 'filled' });
-createSvgString(Alarm, { pack: 'duotone' });
-createSvgString(Alarm, { pack: 'duotone-mix' });
-createSvgString(Alarm, { pack: 'duotone-solid' });
-```
-
----
 
 ## Styles
 
-Each pack (except brands) supports three styles:
-
-| Style | Description |
-|-------|-------------|
-| `regular` | Default rounded corners |
-| `rounded` | More pronounced rounded corners |
-| `sharp` | Sharp, angular corners |
-
-```javascript
-createSvgString(Alarm, { style: 'regular' });
-createSvgString(Alarm, { style: 'rounded' });
-createSvgString(Alarm, { style: 'sharp' });
-```
-
----
+| Style | What it is |
+|-------|------------|
+| `regular` | The default look |
+| `sharp` | Square corners |
+| `curved` | Soft, curved corners |
+| `rounded0` – `rounded3` | Rounded, with four corner levels |
 
 ## Weights
 
-Icons come in three weights:
+| Name | Value |
+|------|-------|
+| `thin` | 100 |
+| `extralight` | 200 |
+| `light` | 300 |
+| `regular` (default) | 400 |
+| `bold` | 700 |
 
-| Weight | Name | Description |
-|--------|------|-------------|
-| 200 | `thin` | Light, thin strokes |
-| 400 | `normal` | Default weight (no suffix needed) |
-| 700 | `bold` | Heavy, bold strokes |
+The Stroke packs have no weights: use `strokeWidth`.
 
-```javascript
-// Using weight names
-createSvgString(Alarm, { weight: 'thin' });
-createSvgString(Alarm, { weight: 'normal' });  // default
-createSvgString(Alarm, { weight: 'bold' });
+## Tree shaking
 
-// Using numeric values
-createSvgString(Alarm, { weight: 200 });
-createSvgString(Alarm, { weight: 400 });
-createSvgString(Alarm, { weight: 700 });
+Only the icons you import end up in your bundle. You can also import one file:
+
+```js
+import { Alarm } from '@boxicons-pro/js/icons/Alarm';
 ```
 
----
+## Icon names
 
-## Duotone Icons
+Icon names become PascalCase components:
 
-Duotone icons support separate colors and opacities for primary and secondary layers:
+| Icon | Component |
+|------|-----------|
+| `alarm` | `Alarm` |
+| `golf-ball` | `GolfBall` |
+| `500px` | `Icon500px` |
 
-```javascript
-createSvgString(Alarm, {
-  pack: 'duotone',
-  primaryFill: '#3b82f6',
-  primaryOpacity: 1,
-  secondaryFill: '#93c5fd',
-  secondaryOpacity: 0.4
-});
-```
+Names that start with a number get the `Icon` prefix. Two icons whose names differ only in case can't share a file name, so one of them also gets the prefix.
 
----
+## Options
 
-## Props Reference
+| Prop | Type | Default | What it does |
+|------|------|---------|--------------|
+| `pack` | `'basic' \| 'filled' \| 'stroke' \| 'duotone' \| 'duotone-solid' \| 'duotone-mix' \| 'stroke-duotone' \| 'brands'` | `'basic'` | Icon pack |
+| `style` | `'regular' \| 'sharp' \| 'curved' \| 'rounded0' \| 'rounded1' \| 'rounded2' \| 'rounded3'` | `'regular'` | Icon style |
+| `weight` | `'thin' \| 'extralight' \| 'light' \| 'regular' \| 'bold'` or `100`, `200`, `300`, `400`, `700` | `'regular'` | Weight (not for the Stroke packs) |
+| `size` | `'xs'` … `'5xl'` or a number | `'base'` (24) | Preset size, or pixels |
+| `width`, `height` | `number \| string` | - | Custom size, overrides `size` |
+| `fill` | `string` | `'currentColor'` | Icon colour |
+| `opacity` | `number \| string` | - | Whole icon's opacity |
+| `primaryFill`, `primaryOpacity` | `string`, `number \| string` | `fill`, `1` | Duotone: the top layer |
+| `secondaryFill`, `secondaryOpacity` | `string`, `number \| string` | `fill`, `0.4` | Duotone: the bottom layer |
+| `gradient` | `IconGradient` | - | Gradient on the fill packs |
+| `stroke` | `string` | `fill` | Stroke packs: line colour |
+| `strokeWidth` | `number \| string` | `1.5` | Stroke packs: line width |
+| `strokeLinecap`, `strokeLinejoin` | SVG values | the style's own | Stroke packs: line ends and corners |
+| `flip` | `'horizontal' \| 'vertical'` | - | Mirror the icon |
+| `rotate` | `number \| string` | - | Degrees |
+| `removePadding` | `boolean` | `false` | Crop the space around the icon |
+| `title` | `string` | - | Accessible name (icons are hidden from screen readers without one) |
 
-### Common Props
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `pack` | `'basic' \| 'filled' \| 'duotone' \| 'duotone-mix' \| 'duotone-solid' \| 'brands'` | `'basic'` | Icon pack to use |
-| `style` | `'regular' \| 'rounded' \| 'sharp'` | `'regular'` | Icon style variant |
-| `weight` | `'thin' \| 'normal' \| 'bold' \| 200 \| 400 \| 700` | `'normal'` | Icon stroke weight |
-| `size` | `IconSize` | `'base'` | Preset size |
-| `width` | `number \| string` | - | Custom width (overrides size) |
-| `height` | `number \| string` | - | Custom height (overrides size) |
-| `fill` | `string` | `'currentColor'` | Fill color |
-| `opacity` | `number \| string` | - | Overall opacity (0-1) |
-| `flip` | `'horizontal' \| 'vertical'` | - | Flip direction |
-| `rotate` | `number \| string` | - | Rotation in degrees |
-| `removePadding` | `boolean` | `false` | Remove icon padding by adjusting viewBox |
-| `className` | `string` | - | CSS class name |
-
-### Duotone-specific Props
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `primaryFill` | `string` | `'currentColor'` | Primary layer fill color |
-| `primaryOpacity` | `number \| string` | `1` | Primary layer opacity |
-| `secondaryFill` | `string` | `'currentColor'` | Secondary layer fill color |
-| `secondaryOpacity` | `number \| string` | `0.4` | Secondary layer opacity |
-
----
-
-## Testing
-
-Test your Pro icon integration:
-
-```javascript
-import { describe, it, expect } from 'vitest';
-import { createSvgString, Alarm } from '@boxicons-pro/js';
-
-describe('Boxicons Pro Integration', () => {
-  it('should support all packs', () => {
-    const basic = createSvgString(Alarm, { pack: 'basic' });
-    const filled = createSvgString(Alarm, { pack: 'filled' });
-    const duotone = createSvgString(Alarm, { pack: 'duotone' });
-    
-    expect(basic).toContain('<svg');
-    expect(filled).toContain('<svg');
-    expect(duotone).toContain('<svg');
-  });
-
-  it('should support styles and weights', () => {
-    const svg = createSvgString(Alarm, {
-      style: 'rounded',
-      weight: 'bold'
-    });
-    
-    expect(svg).toContain('<svg');
-  });
-
-  it('should support duotone colors', () => {
-    const svg = createSvgString(Alarm, {
-      pack: 'duotone',
-      primaryFill: '#3b82f6',
-      secondaryFill: '#93c5fd'
-    });
-    
-    expect(svg).toContain('fill="#3b82f6"');
-  });
-});
-```
-
-# @boxicons-pro/js
+Both also take `className`.

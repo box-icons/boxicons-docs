@@ -1,38 +1,40 @@
 # Colors
 
-Use the `fill` prop to change the icon color (defaults to `currentColor`):
+Icons follow the text colour. Change it with `fill`:
 
 ```vue
 <Alarm fill="#ff0000" />
-<Alarm fill="rgb(0, 128, 255)" />
-<Alarm fill="currentColor" /> <!-- Inherits text color -->
+<Alarm fill="currentColor" />
 ```
 
-#### Customizing Duotone Colors
+## Stroke packs
+
+Line icons take `fill` or `stroke` for the colour, and `strokeWidth` for the line:
 
 ```vue
-<!-- Customizing duotone each layer color and opacity -->
-<Alarm 
-  pack="duotone"
-  primaryFill="#1E40AF"
-  :primaryOpacity="1"
-  secondaryFill="#3B82F6"
-  :secondaryOpacity="0.4"
-/>
-
-<!-- Customizing duotone whole svg -->
-<Alarm 
-  pack="duotone"
-  fill="#3B82F6"
-  :opacity="0.8"
-/>
+<Alarm pack="stroke" stroke="#ff0000" :strokeWidth="2" />
 ```
 
-### Opacity
+## Duotone
 
-Control transparency with the `opacity` prop:
+Colour each layer, or the whole icon with `fill`:
+
+```vue
+<Alarm pack="duotone" primaryFill="#1e40af" secondaryFill="#3b82f6" :secondaryOpacity="0.4" />
+```
+
+`stroke-duotone` takes `stroke` for its lines and `secondaryFill` for its fill.
+
+## Gradient
+
+The fill packs take a `gradient`: each layer fades from top to bottom. The Stroke packs ignore it.
+
+```vue
+<Alarm :gradient="{ top: { from: '#5b5b5e', to: '#161617' } }" />
+```
+
+## Opacity
 
 ```vue
 <Alarm :opacity="0.5" />
-<Alarm opacity="0.75" />
 ```

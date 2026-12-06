@@ -1,6 +1,3 @@
-import Image from 'next/image';
-import { Bleed,Callout } from 'nextra/components';
-
 # Usage as a Font
 
 You can use Boxicons as an icon font to quickly embed icons into your website or application. This is the easiest way to get started and works great for static sites, dashboards, and traditional web projects.
@@ -16,69 +13,73 @@ To get started, include the Boxicons stylesheet in the `<head>` of your HTML fil
 ### Free icons
 ```html copy
 <!-- Basic Icons -->
-<link href="https://cdn.boxicons.com/{{VERSION}}/fonts/basic/boxicons.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/fonts4/{{VERSION}}/basic/regular/400/boxicons.css" rel="stylesheet">
 <!-- Filled Icons -->
-<link href="https://cdn.boxicons.com/{{VERSION}}/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
-<!-- Brand Icons -->
-<link href="https://cdn.boxicons.com/{{VERSION}}/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/fonts4/{{VERSION}}/filled/regular/400/boxicons-filled.css" rel="stylesheet">
+<!-- Brand Icons (the v3 font) -->
+<link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
 ```
 All font files are hosted on a fast and reliable CDN for easy global delivery.
 
-### For Pro Users
+> On v3? Use the version switch at the top of the page, or see [Use Boxicons v3](/v3).
 
-If you are a Boxicons Pro user, you can generate a custom CDN link from the **Usage** page. There, you can select exactly which **pack, style, and weight** you want to include in your project.
+### Pro fonts
 
+Pro fonts aren't on the CDN. There are two ways to get one, and you host it with your site.
 
-<Bleed className=" overflow-hidden " full>
-<Image src="/pro-fonts.gif" className='figma-side rounded-4xl' alt="Usage page screenshot" width={2000} height={1400} unoptimized />
-</Bleed>
+#### A font of the icons you use
 
-The **Usage** link can be found in the icon mini-viewer and in the avatar dropdown menu.
+Collect icons in a [Box](/boxes), then export the Box as a font. It's the smallest download, and one font can mix packs, styles, weights and your own custom icons.
+
+1. In the [library](https://boxicons.com/icons), add icons to your Box in the pack, style and weight you want.
+2. In the Box, open the arrow next to the download button and choose **FONT**.
+3. Download it. Two options: keep the Box's colours as defaults, and add the [animation](/font/animation) and [transform](/font/styling/rotate) classes.
+4. Copy the `.ttf` and `.css` into one folder of your project and link the CSS:
+
+```html copy
+<link href="/fonts/my-box.css" rel="stylesheet">
+```
+
+The files are named after your Box. The zip also has `demo.html`, with every icon and its class names, a README and the licence.
+
+- **Duotone** icons keep both layers.
+- **Stroke** and **Stroke Duotone** icons can't go in a font, so they're left out. Use a [package](/react) or an SVG for those.
+- **Changed your Box?** Export again and replace the files.
+
+#### A whole pack
+
+The pack downloads in your account include the fonts for that pack.
 
 ## Using Icons in HTML
 
 To render an icon, add an `i` tag with the icon’s class name.
 
-- `bx-` prefix is used for all icons
-
-<Callout type="info" title="Icon Naming Convention">
-<p>When using multiple fonts please make sure the basic pack link tag is on top , followed by the rest</p>
-</Callout>
-
-Example:
+Each icon takes two classes: a **style class** that picks the font, and an **icon class** that picks the icon.
 
 ```html
-<!--  <i class="BX_CLASS BX-ICON_NAME"> -->
-<i class="bx bx-volleyball"></i>
-<i class="bxf bx-volleyball"></i>
+<!-- <i class="STYLE_CLASS bx-ICON_NAME"></i> -->
+<i class="bx bx-thumb-up"></i>
+<i class="bxf bx-thumb-up"></i>
 <i class="bxl bx-twitter"></i>
 ```
 <div className="icon-display">
-<i className="bxdocs bx-volleyball"></i>
-<i className="bxdocs bxf-volleyball"></i>
+<i className="bxdocs bxr-200-thumb-up"></i>
+<i className="bxdocs bxrf-200-thumb-up"></i>
 <i className="bxdocs bx-twitter"></i>
 </div>
 
-### Class Names
+### Style classes
 
-| Pack   | Style |  Class |
-| :----- | :----: | ----: |
-| basic    |  regular   |    bx |
-| basic | rounded  |   bxr |  
-| basic | sharp  |  bxs |  
-| filled    |  regular   |    bxf |
-| filled | rounded  |   bxrf |  
-| filled | sharp  |  bxsf |  
-| duotone    |  regular   |    bxd |
-| duotone | rounded  |   bxrd |  
-| duotone | sharp  |  bxsd |  
-| duotone-solid    |  regular   |    bxds |
-| duotone-solid | rounded  |   bxrds |  
-| duotone-solid | sharp  |  bxsds |  
-| duotone-mix    |  regular   |    bxdm |
-| duotone-mix | rounded  |   bxrdm |  
-| duotone-mix | sharp  |  bxsdm |  
-| brands   |  regular   |    bxl |
+| Pack | Regular | Sharp | Curved | Rounded 0 – 3 |
+| :-- | :-- | :-- | :-- | :-- |
+| Basic | `bx` | `bxs` | `bxc` | `bxr0` – `bxr3` |
+| Filled | `bxf` | `bxsf` | `bxcf` | `bxr0f` – `bxr3f` |
+| Duotone | `bxd` | `bxsd` | `bxcd` | `bxr0d` – `bxr3d` |
+| Duotone Solid | `bxds` | `bxsds` | `bxcds` | `bxr0ds` – `bxr3ds` |
+| Duotone Mix | `bxdm` | `bxsdm` | `bxcdm` | `bxr0dm` – `bxr3dm` |
+| Brands | `bxl` | - | - | - |
+
+The icon class is the same in every pack and style: `bx-` and the icon's name.
 
 ### Starter Template
 Here’s a minimal HTML template to get you started:
@@ -90,32 +91,17 @@ Here’s a minimal HTML template to get you started:
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no'>
 <!-- Boxicons CSS -->
-<link href='https://cdn.boxicons.com/{{VERSION}}/fonts/basic/boxicons.min.css' rel='stylesheet'>
-<link href='https://cdn.boxicons.com/{{VERSION}}/fonts/filled/boxicons-filled.min.css' rel='stylesheet'>
-<link href='https://cdn.boxicons.com/{{VERSION}}/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+<link href='https://cdn.boxicons.com/fonts4/{{VERSION}}/basic/regular/400/boxicons.css' rel='stylesheet'>
+<link href='https://cdn.boxicons.com/fonts4/{{VERSION}}/filled/regular/400/boxicons-filled.css' rel='stylesheet'>
+<link href='https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
  
 <title>Hello, Boxicons!</title>
 </head>
 <body>
 <h1>Hello, Boxicons!</h1>
-<i class='bx bx-hot'></i>
+<i class='bx bx-heart'></i>
 <i class='bxf bx-fire'></i>
 <i class='bxl bx-twitter-x'></i>
 </body>
 </html>
 ```
-
-You can also access the SVG's from our CDN at:
-
-```html copy
-https://cdn.boxicons.com/{{VERSION}}/svg/<PACK_NAME>/<ICON_NAME_WITH_PREFIX_BX>.svg
-
-<img src="https://cdn.boxicons.com/{{VERSION}}/svg/basic/bx-8-ball.svg" alt="8-ball"/>
-<img src="https://cdn.boxicons.com/{{VERSION}}/svg/filled/bx-8-ball.svg" alt="8-ball"/>
-<img src="https://cdn.boxicons.com/{{VERSION}}/svg/brands/bx-facebook.svg" alt="facebook"/>
-```
-
-
-
-
-
