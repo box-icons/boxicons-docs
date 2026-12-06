@@ -15,7 +15,7 @@ v4 or v3. Packages are pinned to the major you pick (`@boxicons/react@4`, `@boxi
 ### 2. Plan
 
 - **Free:** Basic, Filled and Brands. Installs `@boxicons/<framework>`.
-- **Pro:** every pack, style and weight. Needs an API key from your [account settings](https://boxicons.com/account/settings).
+- **Pro:** every pack, style and weight, including Stroke and Duotone. Needs a Pro plan and its API key ([where to find it](#your-api-key)).
 
 ### 3. Framework
 
@@ -38,14 +38,22 @@ What you can pick depends on the version:
 
 ## Your API key
 
-If `BOXICONS_API_KEY` is set in your environment, the CLI writes an `.npmrc` that reads it, so the key never lands in a file:
+Pro packages install from the private registry `npm.boxicons.com`, which needs your API key:
+
+1. Sign in at [boxicons.com](https://boxicons.com) and open the account menu (top right) → **Settings**.
+2. Under **API**, copy your **API Token**. It's shown only once: if you don't have it saved, click **Replace key** and copy the new one. The old key stops working, so update it anywhere else you use it (the Figma and Framer plugins).
+
+The CLI checks the key with the registry before it changes anything, then asks where to keep it:
+
+- **Environment variable (recommended):** `.npmrc` reads `BOXICONS_API_KEY`, so nothing secret is in your files. Add `export BOXICONS_API_KEY=…` to `~/.zshrc` or `~/.bashrc`, and add it as a secret in CI (GitHub Actions, Vercel, Netlify…).
+- **In `.npmrc`:** simplest on one machine. Add `.npmrc` to `.gitignore` so it's never committed; the CLI warns you if it isn't.
 
 ```bash
 @boxicons-pro:registry=https://npm.boxicons.com/
 //npm.boxicons.com/:_authToken=${BOXICONS_API_KEY}
 ```
 
-Otherwise it asks for the key and writes it into `.npmrc`. Add `.npmrc` to `.gitignore` so it's never committed.
+If `BOXICONS_API_KEY` is already set, the CLI uses it without asking.
 
 ## AI agents
 
@@ -80,7 +88,7 @@ See [Use Boxicons v3](/v3) for everything that differs.
 
 ## Troubleshooting
 
-**Authentication error on a Pro package:** check the key in your [account settings](https://boxicons.com/account/settings), that `.npmrc` sits next to your `package.json`, and that `BOXICONS_API_KEY` is set if the file reads it.
+**Authentication error on a Pro package (`E401`):** copy the key again from Settings → API on boxicons.com, check that `.npmrc` sits next to your `package.json`, and that `BOXICONS_API_KEY` is set in the shell you install from (`echo $BOXICONS_API_KEY`). `E403` means the account has no active Pro plan; `E404` means that pack, style or weight doesn't exist.
 
 **Package not found:** check the name against the tables above, and that your plan is active.
 

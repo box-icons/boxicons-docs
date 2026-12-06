@@ -20,15 +20,24 @@ Prefer a server to a skill? Use the [MCP server](/mcp).
 
 ### 2. Core package
 
-`@boxicons/core` holds the free icons' SVG files and icon fonts, with an `icons.json` list, for building your own pipeline:
+`@boxicons/core` holds the free icons (Basic, Filled and Brands, regular style, weight 400) as files: SVGs, sprites, icon fonts and an `icons.json` list, for building your own pipeline:
 
 ```bash
-npm install @boxicons/core
+npm install @boxicons/core@4
 ```
+
+| Path | What it is |
+|---|---|
+| `svg/basic/regular/400/<name>.svg`, `svg/filled/regular/400/<name>.svg`, `svg/brands/<name>.svg` | every icon, 24 × 24, `currentColor` |
+| `sprites/` | one SVG sprite per pack |
+| `fonts/web/basic/regular/400/boxicons.css`, `fonts/web/filled/regular/400/boxicons-filled.css` | web fonts and CSS (`bx` Basic, `bxf` Filled) |
+| `fonts/desktop/` | TTF fonts for design apps |
+| `icons.json` | names, categories, tags, packs and font codepoints |
 
 ```js
 const fs = require('fs');
-const svg = fs.readFileSync('node_modules/@boxicons/core/svg/basic/bx-user.svg', 'utf8');
+const { getPath } = require('@boxicons/core');
+const svg = fs.readFileSync(require.resolve('@boxicons/core/' + getPath('user', 'filled')), 'utf8');
 ```
 
-For an app, use the [React](/react), [Vue](/vue), [Svelte](/svelte) or [JavaScript](/javascript) package instead. The [v3 page](/v3/core) lists the package's files.
+For an app, use the [React](/react), [Vue](/vue), [Svelte](/svelte) or [JavaScript](/javascript) package instead. For v3 (`@boxicons/core@3`), see the [v3 page](/v3/core).
