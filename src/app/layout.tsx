@@ -58,6 +58,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="stylesheet" href={'https://cdn.boxicons.com/animations.min.css'} />
+        {/* v4's animation classes (bx-bouncing, bx-bursting); the file above has v3's names for the v3 pages. */}
+        <link rel="stylesheet" href={'https://cdn.boxicons.com/fonts4/animations.min.css'} />
         <link rel="stylesheet" href={'https://cdn.boxicons.com/transformations.min.css'} />
         
           <link rel="stylesheet" href="/fonts/boxicons-docs.min.css" />
